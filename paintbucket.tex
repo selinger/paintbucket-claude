@@ -1,0 +1,269 @@
+\documentclass{article}
+
+\input{paintbucket.sty}
+
+\title{Paintbucket on graphs is PSPACE-compete}
+
+\author{Ethan Saunders and Peter Selinger\\
+  Dalhousie University}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  The game of Paintbucket was recently introduced by Amundsen and
+  Erickson. It is played on a rectangular grid of black and white
+  pixels. The players alternately fill in one of their opponent's
+  connected components with their own color, until the entire board is
+  just a single color. The last player wins. It is not currently known
+  whether there is a simple winning strategy for Paintbucket. In this
+  paper, we consider a natural generalization of Paintbucket that is
+  played on an arbitrary simple graph, and we show that the problem of
+  determining the winner in a given position of this generalized game
+  is PSPACE-complete.
+\end{abstract}
+
+% ----------------------------------------------------------------------
+\section{Introduction}
+
+The game of Paintbucket was recently introduced by Amundsen and
+Erickson {\cite{AE2022}}. It is played on a rectangular grid of black
+and white pixels. The players alternately fill in one of their
+opponent's connected components with their own color, until the entire
+board is just a single color. The player who makes the final move
+wins. An example of a game of Paintbucket is shown in
+Figure~\ref{fig:paintbucket-example}(a). It is not currently known
+whether there is a simple winning strategy for Paintbucket.
+
+
+In this paper, we consider a natural generalization of Paintbucket
+that is played on an arbitrary simple graph. Consider a simple
+undirected graph $G$, given by a set $V$ of vertices and a set $E$ of
+edges, where every edge is a set of exactly two vertices.  We
+initially assign a color, black or white, to every vertex. Two black
+vertices are connected if there is a path (of length zero or greater)
+between them that only passes through black vertices. A \emph{black
+  group} is a non-empty connected component of black vertices, i.e., a
+maximal connected set of black vertices. White groups are defined
+analogously. A move by a player consists of picking one of the
+opponent's groups and flipping the colors of all the vertices in it.
+The winner is again the player who makes the last move.  Note that
+Paintbucket played on a square grid graph, as in
+Figure~\ref{fig:paintbucket-example}(b), is exactly the same thing as
+the original version of Paintbucket played on a rectangular grid of
+pixles, as in Figure~\ref{fig:paintbucket-example}(a).
+
+% ......................................................................
+\begin{figure}
+  \[
+  \begin{tikzpicture}[scale=0.3]
+    \def\offset{8cm}
+    \path (-2.5,1.5) node {(a)};
+    \begin{scope}
+      \fill[black] (0,0) rectangle (3,3);
+      \whitesquare(0,0);
+      \whitesquare(0,2);
+      \whitesquare(1,1);
+      \whitesquare(2,0);
+      \whitesquare(2,2);
+      \draw[black] (0,0) rectangle (3,3);
+      \draw[->] (4,1.5) -- node[above]{Black} (7,1.5);
+    \end{scope}
+    \begin{scope}[xshift=\offset]
+      \fill[black] (0,0) rectangle (3,3);
+      \whitesquare(0,0);
+      \whitesquare(0,2);
+      \whitesquare(1,1);
+      \whitesquare(2,0);
+      \draw[black] (0,0) rectangle (3,3);
+      \draw[->] (4,1.5) -- node[above]{White} (7,1.5);
+    \end{scope}
+    \begin{scope}[xshift={2*\offset}]
+      \fill[black] (0,0) rectangle (3,3);
+      \whitesquare(0,0);
+      \whitesquare(0,2);
+      \whitesquare(1,1);
+      \whitesquare(2,0);
+      \whitesquare(1,0);
+      \draw[black] (0,0) rectangle (3,3);
+      \draw[->] (4,1.5) -- node[above]{Black} (7,1.5);
+    \end{scope}
+    \begin{scope}[xshift={3*\offset}]
+      \fill[black] (0,0) rectangle (3,3);
+      \whitesquare(0,2);
+      \draw[black] (0,0) rectangle (3,3);
+      \draw[->] (4,1.5) -- node[above]{White} (7,1.5);
+    \end{scope}
+    \begin{scope}[xshift={4*\offset}]
+      \fill[black] (0,0) rectangle (3,3);
+      \whitesquare(0,0);
+      \whitesquare(1,0);
+      \whitesquare(2,0);
+      \whitesquare(0,1);
+      \whitesquare(1,1);
+      \whitesquare(2,1);
+      \whitesquare(0,2);
+      \whitesquare(1,2);
+      \whitesquare(2,2);
+      \draw[black] (0,0) rectangle (3,3);
+    \end{scope}
+  \end{tikzpicture}
+  \]
+  \vspace{1em}
+  \[
+  \begin{tikzpicture}[scale=0.3]
+    \def\offset{8cm}
+    \path (-2.5,1.5) node {(b)};
+    \begin{scope}
+      \foreach\i in {0,...,2} {
+        \draw (0.5,\i+0.5) -- (2.5,\i+0.5);
+        \draw (\i+0.5,0.5) -- (\i+0.5,2.5);
+      }
+      \blackvertex(0,0);
+      \blackvertex(0,1);
+      \blackvertex(0,2);
+      \blackvertex(1,0);
+      \blackvertex(1,1);
+      \blackvertex(1,2);
+      \blackvertex(2,0);
+      \blackvertex(2,1);
+      \blackvertex(2,2);
+      \whitevertex(0,0);
+      \whitevertex(0,2);
+      \whitevertex(1,1);
+      \whitevertex(2,0);
+      \whitevertex(2,2);
+      \draw[->] (4,1.5) -- node[above]{Black} (7,1.5);
+    \end{scope}
+    \begin{scope}[xshift=\offset]
+      \foreach\i in {0,...,2} {
+        \draw (0.5,\i+0.5) -- (2.5,\i+0.5);
+        \draw (\i+0.5,0.5) -- (\i+0.5,2.5);
+      }
+      \blackvertex(0,0);
+      \blackvertex(0,1);
+      \blackvertex(0,2);
+      \blackvertex(1,0);
+      \blackvertex(1,1);
+      \blackvertex(1,2);
+      \blackvertex(2,0);
+      \blackvertex(2,1);
+      \blackvertex(2,2);
+      \whitevertex(0,0);
+      \whitevertex(0,2);
+      \whitevertex(1,1);
+      \whitevertex(2,0);
+      \draw[->] (4,1.5) -- node[above]{White} (7,1.5);
+    \end{scope}
+    \begin{scope}[xshift={2*\offset}]
+      \foreach\i in {0,...,2} {
+        \draw (0.5,\i+0.5) -- (2.5,\i+0.5);
+        \draw (\i+0.5,0.5) -- (\i+0.5,2.5);
+      }
+      \blackvertex(0,0);
+      \blackvertex(0,1);
+      \blackvertex(0,2);
+      \blackvertex(1,0);
+      \blackvertex(1,1);
+      \blackvertex(1,2);
+      \blackvertex(2,0);
+      \blackvertex(2,1);
+      \blackvertex(2,2);
+      \whitevertex(0,0);
+      \whitevertex(0,2);
+      \whitevertex(1,1);
+      \whitevertex(2,0);
+      \whitevertex(1,0);
+      \draw[->] (4,1.5) -- node[above]{Black} (7,1.5);
+    \end{scope}
+    \begin{scope}[xshift={3*\offset}]
+      \foreach\i in {0,...,2} {
+        \draw (0.5,\i+0.5) -- (2.5,\i+0.5);
+        \draw (\i+0.5,0.5) -- (\i+0.5,2.5);
+      }
+      \blackvertex(0,0);
+      \blackvertex(0,1);
+      \blackvertex(0,2);
+      \blackvertex(1,0);
+      \blackvertex(1,1);
+      \blackvertex(1,2);
+      \blackvertex(2,0);
+      \blackvertex(2,1);
+      \blackvertex(2,2);
+      \whitevertex(0,2);
+      \draw[->] (4,1.5) -- node[above]{White} (7,1.5);
+    \end{scope}
+    \begin{scope}[xshift={4*\offset}]
+      \foreach\i in {0,...,2} {
+        \draw (0.5,\i+0.5) -- (2.5,\i+0.5);
+        \draw (\i+0.5,0.5) -- (\i+0.5,2.5);
+      }
+      \blackvertex(0,0);
+      \blackvertex(0,1);
+      \blackvertex(0,2);
+      \blackvertex(1,0);
+      \blackvertex(1,1);
+      \blackvertex(1,2);
+      \blackvertex(2,0);
+      \blackvertex(2,1);
+      \blackvertex(2,2);
+      \whitevertex(0,0);
+      \whitevertex(1,0);
+      \whitevertex(2,0);
+      \whitevertex(0,1);
+      \whitevertex(1,1);
+      \whitevertex(2,1);
+      \whitevertex(0,2);
+      \whitevertex(1,2);
+      \whitevertex(2,2);
+    \end{scope}
+  \end{tikzpicture}
+  \]
+  \caption{(a) An example game of Paintbucket played by the authors. White
+    make the last move and therefore wins. (b) The same game, played
+    on a graph.}
+  \label{fig:paintbucket-example}
+\end{figure}
+% ......................................................................
+
+In this paper, we prove that the problem of determining the winner in
+a given position of Paintbucket on graphs is PSPACE-complete.
+
+% ======================================================================
+\section{Avoider-enforcer games}
+
+To show the PSPACE-completeness of Paintbucket on graphs, we will
+reduce a known PSPACE-complete problem to it. The problem that we will
+use for this purpose is the decision problem for
+\emph{avoider-enforcer games}, which we now define.
+
+\begin{definition}
+  An instance of the avoid-enforcer game is given by a finite set $C$
+  of \emph{cells} and a set of finite subsets of $C$, which we call
+  the \emph{avoider sets}. The players, who are called the
+  \emph{avoider} and the \emph{enforcer}, alternate taking turns, with
+  avoider starting. On each turn, a player claims one cell, which
+  afterwards cannot be claimed again (we can think of the players as
+  ``coloring'' the cells). The game finishes when all cells are
+  colored, and the avoider loses if and only if they have colored all
+  the elements of some avoider set.
+\end{definition}
+
+Deciding the winner of an instance of the avoider-enforcer game is
+known to be a PSPACE-complete problem, even in the case where each
+avoider set has size 6 {\cite{GO2023}}. 
+
+% ======================================================================
+\section{Proof of the main result}
+
+
+
+% ======================================================================
+\bibliographystyle{abbrv}
+\bibliography{paintbucket}
+
+% ----------------------------------------------------------------------
+\end{document}

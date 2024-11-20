@@ -1,0 +1,271 @@
+% ----------------------------------------------------------------------
+% Packages
+
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{bm}
+\usepackage{bookmark} % to get cross-references in bookmarks right
+\usepackage{breakurl}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usetikzlibrary{patterns,snakes}
+
+% ----------------------------------------------------------------------
+% Page dimensions
+
+\textwidth 468pt \textheight 622pt
+\oddsidemargin 0in \topmargin 0.3in
+\headheight 0in \headsep -.25in
+
+% ----------------------------------------------------------------------
+% Theorem like environments
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{definition}  % remark
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+%----------------------------------------------------------------------
+% A hack: \m is similar to \vcenter, but works better.
+% \mp{0.2}{x}: raise the box x so that 20% of it is below the
+% centerline. Unlike \vcenter, don't change the horizontal spacing
+
+\newlength{\localh}
+\newlength{\locald}
+\newbox\mybox
+\def\mp#1#2{\scalebox{1}{\setbox\mybox\hbox{#2}\localh\ht\mybox\locald\dp\mybox\addtolength{\localh}{-\locald}\raisebox{-#1\localh}{\box\mybox}}}
+\def\m#1{\mp{0.5}{#1}}
+
+% ----------------------------------------------------------------------
+% Alphabetic labels
+{\makeatletter
+\gdef\alphalabels{\def\theenumi{\@alph\c@enumi}\def\labelenumi{(\theenumi)}}}
+
+% ----------------------------------------------------------------------
+% Graphs and boards
+
+\tikzset{terminal/.style={line width=1mm}}
+
+\definecolor{vertexcolor}{HTML}{B0B0B0}
+\def\vertex(#1,#2){\draw[fill=vertexcolor] \coord(#1,#2) circle (0.18);}
+%\def\terminal(#1,#2){\draw[fill=black] \coord(#1,#2) circle (0.18);}
+\def\terminal(#1,#2){\draw[fill=black] \coord(#1,#2) +(0.16,0.16) --
+  +(0.16,-0.16) -- +(-0.16,-0.16) -- +(-0.16,0.16) -- cycle;}
+\def\blackvertex(#1,#2){\draw[fill=black] \coord(#1,#2) circle (0.127);}
+\def\whitevertex(#1,#2){\draw[fill=white] \coord(#1,#2) circle (0.127);}
+\def\gedge(#1,#2)(#3,#4){\draw\coord(#1,#2)--\coord(#3,#4);}
+\def\orange(#1,#2){{\definecolor{cellcolorflat}{HTML}{FF8000}\hex(#1,#2)}}
+\def\orange(#1,#2){}
+\definecolor{cellcolorflat}{HTML}{D6AF72}
+
+\def\tripodwhite(#1,#2){
+  \draw[color=black,fill=white]
+  \coord(#1+0.0,#2+0.4) -- 
+  \coord(#1+0.0,#2+0.6) -- 
+  \coord(#1+0.2667,#2+0.4667) -- 
+  \coord(#1+0.4,#2+0.6) --
+  \coord(#1+0.6,#2+0.4) --
+  \coord(#1+0.4667,#2+0.2667) --
+  \coord(#1+0.6,#2+0.0) --
+  \coord(#1+0.4,#2+0.0) --
+  \coord(#1+0.2667,#2+0.2667) --
+  cycle;
+}
+\def\tripodblack(#1,#2){
+  \draw[color=black,fill=black]
+  \coord(#1-0.0,#2-0.4) -- 
+  \coord(#1-0.0,#2-0.6) -- 
+  \coord(#1-0.2667,#2-0.4667) -- 
+  \coord(#1-0.4,#2-0.6) --
+  \coord(#1-0.6,#2-0.4) --
+  \coord(#1-0.4667,#2-0.2667) --
+  \coord(#1-0.6,#2-0.0) --
+  \coord(#1-0.4,#2-0.0) --
+  \coord(#1-0.2667,#2-0.2667) --
+  cycle;
+}
+\def\bipodwhite{
+  \draw[color=black,fill=white]
+  \tcoord(3.0,-0.4,-2.6) -- 
+  \tcoord(3.0,-0.6,-2.4) -- 
+  \tcoord(3.2667,-0.4667,-2.8) -- 
+  \tcoord(3.4,-0.6,-2.8) --
+  \tcoord(3.6,-0.4,-3.2) -- 
+  \tcoord(3.4,-0.2,-3.2) --
+  cycle;
+}
+\def\monopodwhite(#1,#2){
+  \draw[color=black,fill=white]
+  \coord(#1+0.4,#2+0.0) --
+  \coord(#1+0.6,#2+0.0) --
+  \coord(#1+0.4,#2+0.4) --
+  \coord(#1+0.2,#2+0.4) --
+  cycle;
+}
+\def\monopodblack(#1,#2){
+  \draw[color=black,fill=black]
+  \coord(#1-0.4,#2-0.0) --
+  \coord(#1-0.6,#2-0.0) --
+  \coord(#1-0.4,#2-0.4) --
+  \coord(#1-0.2,#2-0.4) --
+  cycle;
+}
+\def\monopodwhiteb(#1,#2){
+  {\def\e{0.010}  % a small correction
+  \draw[color=black,fill=white]
+  \coord(#1+0.4+\e,#2+0.2-0.5*\e) --
+  \coord(#1+0.0,#2+0.4) --
+  \coord(#1+0.0,#2+0.6) --
+  \coord(#1+0.4+\e,#2+0.4-0.5*\e)
+  ;}
+}
+\def\monopodblackb(#1,#2){
+  \draw[color=black,fill=black]
+  \coord(#1-0.0,#2-0.4) --
+  \coord(#1-0.0,#2-0.6) --
+  \coord(#1-0.4,#2-0.4) --
+  \coord(#1-0.4,#2-0.2) --
+  cycle;
+}
+\def\octblack(#1,#2){
+  \draw[fill=black]
+  (#1+0.18,#2+0.32) --
+  (#1+0.32,#2+0.18) --
+  (#1+0.32,#2-0.18) --
+  (#1+0.18,#2-0.32) --
+  (#1-0.18,#2-0.32) --
+  (#1-0.32,#2-0.18) --
+  (#1-0.32,#2+0.18) --
+  (#1-0.18,#2+0.32) --
+  cycle;
+}
+\def\octwhite(#1,#2){
+  \draw[fill=white]
+  (#1+0.18,#2+0.32) --
+  (#1+0.32,#2+0.18) --
+  (#1+0.32,#2-0.18) --
+  (#1+0.18,#2-0.32) --
+  (#1-0.18,#2-0.32) --
+  (#1-0.32,#2-0.18) --
+  (#1-0.32,#2+0.18) --
+  (#1-0.18,#2+0.32) --
+  cycle;
+}
+\def\bridgitcell(#1,#2){
+  \draw[fill=vertexcolor]
+  (#1+0.18,#2+0.18) --
+  (#1+0.18,#2-0.18) --
+  (#1-0.18,#2-0.18) --
+  (#1-0.18,#2+0.18) --
+  cycle;
+}
+\def\template(#1,#2){\rotation{-30}\edge[\noobtusecorner\noacutecorner](1,#2)(#1,#2)}
+\def\arrow#1{\begin{tikzpicture}[rotate=-30*#1,scale=0.8]\draw[white,line width=0.4mm](0,-0.2)--(0,0.18)(-0.15,0.05)--(0,0.18)--(0.15,0.05);\path(0,0) circle (0.2);\end{tikzpicture}}
+
+\newcommand{\sflabel}[1]{\label{{\sf #1}}}
+
+% ----------------------------------------------------------------------
+% Miscellaneous macros
+
+\newcommand{\s}[1]{\{#1\}}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\nleq}{\nleqslant}
+\renewcommand{\ngeq}{\ngeqslant}
+\newcommand{\id}{\textrm{\rm id}}
+\newcommand{\imp}{\Rightarrow}
+\newcommand{\tri}{\vartriangleleft}
+\newcommand{\Bool}{\mathbb{B}}
+\renewcommand{\ll}{\preccurlyeq}
+\newcommand{\eq}{\simeq}
+\newcommand{\neqq}{\not\simeq}  % Do not confuse with \neq!
+\newcommand{\Star}{*}
+\newcommand{\ntri}{\ntriangleleft}
+\begingroup
+\catcode`|=\active
+\gdef\ginternal{\begingroup\catcode`|=\active\let|\mid\gtail}
+\gdef\gtail#1{\{#1\}\endgroup}
+\endgroup
+\newcommand{\g}{\ginternal}
+\newcommand{\leql}{\leq_{l}}
+\newcommand{\leqr}{\leq_{r}}
+\newcommand{\eql}{\eq_{l}}
+\newcommand{\eqr}{\eq_{r}}
+\newcommand{\tril}{\blacktriangleleft_{l}}
+\newcommand{\trir}{\blacktriangleleft_{r}}
+\newcommand{\leqI}{\leq_{11}}
+\newcommand{\leqII}{\leq_{22}}
+\newcommand{\leqIII}{\leq_{21}}
+\newcommand{\leqc}{\leq^c}
+\newcommand{\leqcI}{\leqc_{1}}
+\newcommand{\leqcII}{\leqc_{2}}
+\newcommand{\leqcIII}{\tri^c}
+\newcommand{\eqc}{\eq^c}
+\newcommand{\leqg}{\leq^g}
+\newcommand{\leqgI}{\leqg_{1}}
+\newcommand{\leqgII}{\leqg_{2}}
+\newcommand{\leqgIII}{\tri^g}
+\newcommand{\leqgR}{\blacktriangleleft^g_{1}}
+\newcommand{\leqgL}{\blacktriangleleft^g_{2}}
+\newcommand{\trigG}{\mathrel{\underline{\blacktriangleleft}^g}}
+\newcommand{\trig}{\leqgIII}
+\newcommand{\eqg}{\eq^g}
+\newcommand{\leqs}{\leq_{s}}
+\newcommand{\upl}{\mathop{\uparrow}}
+\newcommand{\uplx}[1]{\g{\top\mid\g{#1\mid\bot}}}
+\newcommand{\downr}{\mathop{\downarrow}}
+\newcommand{\downrx}[1]{\g{\g{\top\mid#1}\mid\bot}}
+\newcommand{\op}{\text{op}}
+\newcommand{\opp}{^{\op}}
+\newenvironment{choices}{\left\{\begin{array}{ll}}{\end{array}\right.}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\void}[1]{}
+\newcommand{\dotcup}{\mathbin{\mathaccent\cdot\cup}}
+\newcommand{\restr}[1]{|_{#1}}
+\newcommand{\pf}{+_f}
+\newcommand{\pfp}{+_{f'}}
+\newcommand{\pl}{+_{\lambda}}
+\newcommand{\pr}{+_{\rho}}
+\newcommand{\textunderline}[1]{\underline{\raisebox{0in}[0in][0in]{#1}}}
+\newcommand{\tu}{\textunderline}
+\newcommand{\Gg}{{\cal G}}
+\newcommand{\Lin}{L}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\stack}[2]{\begin{array}{c}#1\\\\[-1ex]#2\end{array}}
+\newcommand{\triple}[1]{#1^*}
+\newcommand{\val}{\mathop{\mathrm{\rm val}}}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\ben}{\mathop{\mathrm{\rm ben}}}
+\newcommand{\cost}{\mathop{\mathrm{\rm cost}}}
+\newcommand{\downdeal}{\mathop{\Downarrow}}
+\newcommand{\todo}[1]{[{\bf Todo:} #1]}
+\newcommand{\plusfork}{+_{\rm fork}}
+\newcommand{\black}{\mathrm{\rm black}}
+\newcommand{\white}{\mathrm{\rm white}}
+\newcommand{\BridgIt}{\mbox{Bridg-It}}
+\newcommand{\plusc}{+_{c}}
+\newcommand{\plusj}{+_{j}}
+\newcommand{\plusctx}{+_{ctx}}
+\newenvironment{mychoices}{\left\{\begin{array}{@{\,}cl}}{\end{array}\right.}
+\newcommand{\depth}{\mathop{\mathrm{\rm depth}}}
+\newcommand{\pinwheel}{\mathop{\mathrm{\rm pinwheel}}}
+
+% ----------------------------------------------------------------------
+% Macros for bibliography
+
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+% ----------------------------------------------------------------------
+% Paintbucket
+
+\def\whitesquare(#1,#2){\fill[white] (#1,#2) rectangle +(1,1);}
+\def\whitevertex(#1,#2){\draw[fill=white] (#1+0.5,#2+0.5) circle (0.3);}
+\def\blackvertex(#1,#2){\draw[fill=black] (#1+0.5,#2+0.5) circle (0.3);}

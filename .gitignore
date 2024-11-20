@@ -1,0 +1,9 @@
+*.aux
+*~
+*.blg
+*.dvi
+*.log
+*.pdf
+*.ps
+*.lock
+*.bak
