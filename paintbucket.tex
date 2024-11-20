@@ -61,170 +61,225 @@ pixles, as in Figure~\ref{fig:paintbucket-example}(a).
   \[
   \begin{tikzpicture}[scale=0.3]
     \def\offset{8cm}
-    \path (-2.5,1.5) node {(a)};
+    \def\yoffset{-6.5cm}
     \begin{scope}
-      \fill[black] (0,0) rectangle (3,3);
-      \whitesquare(0,0);
-      \whitesquare(0,2);
-      \whitesquare(1,1);
-      \whitesquare(2,0);
-      \whitesquare(2,2);
-      \draw[black] (0,0) rectangle (3,3);
-      \draw[->] (4,1.5) -- node[above]{Black} (7,1.5);
+      \path (-2.5,1.5) node {(a)};
+      \begin{scope}
+        \fill[black] (0,0) rectangle (3,3);
+        \whitesquare(0,0);
+        \whitesquare(0,2);
+        \whitesquare(1,1);
+        \whitesquare(2,0);
+        \whitesquare(2,2);
+        \draw[black] (0,0) rectangle (3,3);
+        \draw[->] (4,1.5) -- node[above]{Black} (7,1.5);
+      \end{scope}
+      \begin{scope}[xshift=\offset]
+        \fill[black] (0,0) rectangle (3,3);
+        \whitesquare(0,0);
+        \whitesquare(0,2);
+        \whitesquare(1,1);
+        \whitesquare(2,0);
+        \draw[black] (0,0) rectangle (3,3);
+        \draw[->] (4,1.5) -- node[above]{White} (7,1.5);
+      \end{scope}
+      \begin{scope}[xshift={2*\offset}]
+        \fill[black] (0,0) rectangle (3,3);
+        \whitesquare(0,0);
+        \whitesquare(0,2);
+        \whitesquare(1,1);
+        \whitesquare(2,0);
+        \whitesquare(1,0);
+        \draw[black] (0,0) rectangle (3,3);
+        \draw[->] (4,1.5) -- node[above]{Black} (7,1.5);
+      \end{scope}
+      \begin{scope}[xshift={3*\offset}]
+        \fill[black] (0,0) rectangle (3,3);
+        \whitesquare(0,2);
+        \draw[black] (0,0) rectangle (3,3);
+        \draw[->] (4,1.5) -- node[above]{White} (7,1.5);
+      \end{scope}
+      \begin{scope}[xshift={4*\offset}]
+        \fill[black] (0,0) rectangle (3,3);
+        \whitesquare(0,0);
+        \whitesquare(1,0);
+        \whitesquare(2,0);
+        \whitesquare(0,1);
+        \whitesquare(1,1);
+        \whitesquare(2,1);
+        \whitesquare(0,2);
+        \whitesquare(1,2);
+        \whitesquare(2,2);
+        \draw[black] (0,0) rectangle (3,3);
+      \end{scope}
     \end{scope}
-    \begin{scope}[xshift=\offset]
-      \fill[black] (0,0) rectangle (3,3);
-      \whitesquare(0,0);
-      \whitesquare(0,2);
-      \whitesquare(1,1);
-      \whitesquare(2,0);
-      \draw[black] (0,0) rectangle (3,3);
-      \draw[->] (4,1.5) -- node[above]{White} (7,1.5);
+    \begin{scope}[yshift=\yoffset]
+      \path (-2.5,1.5) node {(b)};
+      \begin{scope}
+        \foreach\i in {0,...,2} {
+          \draw (0.5,\i+0.5) -- (2.5,\i+0.5);
+          \draw (\i+0.5,0.5) -- (\i+0.5,2.5);
+        }
+        \blackvertex(0,0);
+        \blackvertex(0,1);
+        \blackvertex(0,2);
+        \blackvertex(1,0);
+        \blackvertex(1,1);
+        \blackvertex(1,2);
+        \blackvertex(2,0);
+        \blackvertex(2,1);
+        \blackvertex(2,2);
+        \whitevertex(0,0);
+        \whitevertex(0,2);
+        \whitevertex(1,1);
+        \whitevertex(2,0);
+        \whitevertex(2,2);
+        \draw[->] (4,1.5) -- node[above]{Black} (7,1.5);
+      \end{scope}
+      \begin{scope}[xshift=\offset]
+        \foreach\i in {0,...,2} {
+          \draw (0.5,\i+0.5) -- (2.5,\i+0.5);
+          \draw (\i+0.5,0.5) -- (\i+0.5,2.5);
+        }
+        \blackvertex(0,0);
+        \blackvertex(0,1);
+        \blackvertex(0,2);
+        \blackvertex(1,0);
+        \blackvertex(1,1);
+        \blackvertex(1,2);
+        \blackvertex(2,0);
+        \blackvertex(2,1);
+        \blackvertex(2,2);
+        \whitevertex(0,0);
+        \whitevertex(0,2);
+        \whitevertex(1,1);
+        \whitevertex(2,0);
+        \draw[->] (4,1.5) -- node[above]{White} (7,1.5);
+      \end{scope}
+      \begin{scope}[xshift={2*\offset}]
+        \foreach\i in {0,...,2} {
+          \draw (0.5,\i+0.5) -- (2.5,\i+0.5);
+          \draw (\i+0.5,0.5) -- (\i+0.5,2.5);
+        }
+        \blackvertex(0,0);
+        \blackvertex(0,1);
+        \blackvertex(0,2);
+        \blackvertex(1,0);
+        \blackvertex(1,1);
+        \blackvertex(1,2);
+        \blackvertex(2,0);
+        \blackvertex(2,1);
+        \blackvertex(2,2);
+        \whitevertex(0,0);
+        \whitevertex(0,2);
+        \whitevertex(1,1);
+        \whitevertex(2,0);
+        \whitevertex(1,0);
+        \draw[->] (4,1.5) -- node[above]{Black} (7,1.5);
+      \end{scope}
+      \begin{scope}[xshift={3*\offset}]
+        \foreach\i in {0,...,2} {
+          \draw (0.5,\i+0.5) -- (2.5,\i+0.5);
+          \draw (\i+0.5,0.5) -- (\i+0.5,2.5);
+        }
+        \blackvertex(0,0);
+        \blackvertex(0,1);
+        \blackvertex(0,2);
+        \blackvertex(1,0);
+        \blackvertex(1,1);
+        \blackvertex(1,2);
+        \blackvertex(2,0);
+        \blackvertex(2,1);
+        \blackvertex(2,2);
+        \whitevertex(0,2);
+        \draw[->] (4,1.5) -- node[above]{White} (7,1.5);
+      \end{scope}
+      \begin{scope}[xshift={4*\offset}]
+        \foreach\i in {0,...,2} {
+          \draw (0.5,\i+0.5) -- (2.5,\i+0.5);
+          \draw (\i+0.5,0.5) -- (\i+0.5,2.5);
+        }
+        \blackvertex(0,0);
+        \blackvertex(0,1);
+        \blackvertex(0,2);
+        \blackvertex(1,0);
+        \blackvertex(1,1);
+        \blackvertex(1,2);
+        \blackvertex(2,0);
+        \blackvertex(2,1);
+        \blackvertex(2,2);
+        \whitevertex(0,0);
+        \whitevertex(1,0);
+        \whitevertex(2,0);
+        \whitevertex(0,1);
+        \whitevertex(1,1);
+        \whitevertex(2,1);
+        \whitevertex(0,2);
+        \whitevertex(1,2);
+        \whitevertex(2,2);
+      \end{scope}
     \end{scope}
-    \begin{scope}[xshift={2*\offset}]
-      \fill[black] (0,0) rectangle (3,3);
-      \whitesquare(0,0);
-      \whitesquare(0,2);
-      \whitesquare(1,1);
-      \whitesquare(2,0);
-      \whitesquare(1,0);
-      \draw[black] (0,0) rectangle (3,3);
-      \draw[->] (4,1.5) -- node[above]{Black} (7,1.5);
-    \end{scope}
-    \begin{scope}[xshift={3*\offset}]
-      \fill[black] (0,0) rectangle (3,3);
-      \whitesquare(0,2);
-      \draw[black] (0,0) rectangle (3,3);
-      \draw[->] (4,1.5) -- node[above]{White} (7,1.5);
-    \end{scope}
-    \begin{scope}[xshift={4*\offset}]
-      \fill[black] (0,0) rectangle (3,3);
-      \whitesquare(0,0);
-      \whitesquare(1,0);
-      \whitesquare(2,0);
-      \whitesquare(0,1);
-      \whitesquare(1,1);
-      \whitesquare(2,1);
-      \whitesquare(0,2);
-      \whitesquare(1,2);
-      \whitesquare(2,2);
-      \draw[black] (0,0) rectangle (3,3);
-    \end{scope}
-  \end{tikzpicture}
-  \]
-  \vspace{1em}
-  \[
-  \begin{tikzpicture}[scale=0.3]
-    \def\offset{8cm}
-    \path (-2.5,1.5) node {(b)};
-    \begin{scope}
-      \foreach\i in {0,...,2} {
-        \draw (0.5,\i+0.5) -- (2.5,\i+0.5);
-        \draw (\i+0.5,0.5) -- (\i+0.5,2.5);
-      }
-      \blackvertex(0,0);
-      \blackvertex(0,1);
-      \blackvertex(0,2);
-      \blackvertex(1,0);
-      \blackvertex(1,1);
-      \blackvertex(1,2);
-      \blackvertex(2,0);
-      \blackvertex(2,1);
-      \blackvertex(2,2);
-      \whitevertex(0,0);
-      \whitevertex(0,2);
-      \whitevertex(1,1);
-      \whitevertex(2,0);
-      \whitevertex(2,2);
-      \draw[->] (4,1.5) -- node[above]{Black} (7,1.5);
-    \end{scope}
-    \begin{scope}[xshift=\offset]
-      \foreach\i in {0,...,2} {
-        \draw (0.5,\i+0.5) -- (2.5,\i+0.5);
-        \draw (\i+0.5,0.5) -- (\i+0.5,2.5);
-      }
-      \blackvertex(0,0);
-      \blackvertex(0,1);
-      \blackvertex(0,2);
-      \blackvertex(1,0);
-      \blackvertex(1,1);
-      \blackvertex(1,2);
-      \blackvertex(2,0);
-      \blackvertex(2,1);
-      \blackvertex(2,2);
-      \whitevertex(0,0);
-      \whitevertex(0,2);
-      \whitevertex(1,1);
-      \whitevertex(2,0);
-      \draw[->] (4,1.5) -- node[above]{White} (7,1.5);
-    \end{scope}
-    \begin{scope}[xshift={2*\offset}]
-      \foreach\i in {0,...,2} {
-        \draw (0.5,\i+0.5) -- (2.5,\i+0.5);
-        \draw (\i+0.5,0.5) -- (\i+0.5,2.5);
-      }
-      \blackvertex(0,0);
-      \blackvertex(0,1);
-      \blackvertex(0,2);
-      \blackvertex(1,0);
-      \blackvertex(1,1);
-      \blackvertex(1,2);
-      \blackvertex(2,0);
-      \blackvertex(2,1);
-      \blackvertex(2,2);
-      \whitevertex(0,0);
-      \whitevertex(0,2);
-      \whitevertex(1,1);
-      \whitevertex(2,0);
-      \whitevertex(1,0);
-      \draw[->] (4,1.5) -- node[above]{Black} (7,1.5);
-    \end{scope}
-    \begin{scope}[xshift={3*\offset}]
-      \foreach\i in {0,...,2} {
-        \draw (0.5,\i+0.5) -- (2.5,\i+0.5);
-        \draw (\i+0.5,0.5) -- (\i+0.5,2.5);
-      }
-      \blackvertex(0,0);
-      \blackvertex(0,1);
-      \blackvertex(0,2);
-      \blackvertex(1,0);
-      \blackvertex(1,1);
-      \blackvertex(1,2);
-      \blackvertex(2,0);
-      \blackvertex(2,1);
-      \blackvertex(2,2);
-      \whitevertex(0,2);
-      \draw[->] (4,1.5) -- node[above]{White} (7,1.5);
-    \end{scope}
-    \begin{scope}[xshift={4*\offset}]
-      \foreach\i in {0,...,2} {
-        \draw (0.5,\i+0.5) -- (2.5,\i+0.5);
-        \draw (\i+0.5,0.5) -- (\i+0.5,2.5);
-      }
-      \blackvertex(0,0);
-      \blackvertex(0,1);
-      \blackvertex(0,2);
-      \blackvertex(1,0);
-      \blackvertex(1,1);
-      \blackvertex(1,2);
-      \blackvertex(2,0);
-      \blackvertex(2,1);
-      \blackvertex(2,2);
-      \whitevertex(0,0);
-      \whitevertex(1,0);
-      \whitevertex(2,0);
-      \whitevertex(0,1);
-      \whitevertex(1,1);
-      \whitevertex(2,1);
-      \whitevertex(0,2);
-      \whitevertex(1,2);
-      \whitevertex(2,2);
+    \begin{scope}[yshift=2*\yoffset]
+      \path (-2.5,1.5) node {(c)};
+      \begin{scope}
+        \foreach\i in {0,...,2} {
+          \draw (0.5,\i+0.5) -- (2.5,\i+0.5);
+          \draw (\i+0.5,0.5) -- (\i+0.5,2.5);
+        }
+        \blackvertex(0,1);
+        \blackvertex(1,0);
+        \blackvertex(1,2);
+        \blackvertex(2,1);
+        \whitevertex(0,0);
+        \whitevertex(0,2);
+        \whitevertex(1,1);
+        \whitevertex(2,0);
+        \whitevertex(2,2);
+        \draw[->] (4,1.5) -- node[above]{Black} (7,1.5);
+      \end{scope}
+      \begin{scope}[xshift=\offset]
+        \edge(0,0)(0,2);
+        \edge(0,0)(2,0);
+        \edge(1,0)(1,1);
+        \edge(0,1)(1,1);
+        \edge(2,2)(0,2);
+        \edge(2,2)(1,1);
+        \edge(2,2)(2,0);
+        \blackvertex(0,1);
+        \blackvertex(1,0);
+        \blackvertex(2,2);
+        \whitevertex(0,0);
+        \whitevertex(0,2);
+        \whitevertex(1,1);
+        \whitevertex(2,0);
+        \draw[->] (4,1.5) -- node[above]{White} (7,1.5);
+      \end{scope}
+      \begin{scope}[xshift={2*\offset}]
+        \edge(0,1)(0,2);
+        \edge(0,2)(2,2);
+        \edge(2,2)(1,0);
+        \edge(1,0)(0,1);
+        \blackvertex(0,1);
+        \blackvertex(2,2);
+        \whitevertex(1,0);
+        \whitevertex(0,2);
+        \draw[->] (4,1.5) -- node[above]{Black} (7,1.5);
+      \end{scope}
+      \begin{scope}[xshift={3*\offset}]
+        \edge(0,2)(1,0);
+        \blackvertex(1,0);
+        \whitevertex(0,2);
+        \draw[->] (4,1.5) -- node[above]{White} (7,1.5);
+      \end{scope}
+      \begin{scope}[xshift={4*\offset}]
+        \whitevertex(1,0);
+      \end{scope}
     \end{scope}
   \end{tikzpicture}
   \]
   \caption{(a) An example game of Paintbucket played by the authors. White
     make the last move and therefore wins. (b) The same game, played
-    on a graph.}
+    on a graph. (c) The same game, played on bipartite graphs.}
   \label{fig:paintbucket-example}
 \end{figure}
 % ......................................................................
@@ -241,24 +296,119 @@ use for this purpose is the decision problem for
 \emph{avoider-enforcer games}, which we now define.
 
 \begin{definition}
-  An instance of the avoid-enforcer game is given by a finite set $C$
-  of \emph{cells} and a set of finite subsets of $C$, which we call
-  the \emph{avoider sets}. The players, who are called the
-  \emph{avoider} and the \emph{enforcer}, alternate taking turns, with
-  avoider starting. On each turn, a player claims one cell, which
+  An instance of the avoid-enforcer game is given by a pair $(C,\Aa)$,
+  where $C$ is a finite set of \emph{cells} and $\Aa$ is a set of
+  subsets of $C$, which we call the \emph{avoider sets}. The players,
+  who are called the \emph{avoider} and the \emph{enforcer}, alternate
+  taking turns. On each turn, a player claims one cell, which
   afterwards cannot be claimed again (we can think of the players as
   ``coloring'' the cells). The game finishes when all cells are
   colored, and the avoider loses if and only if they have colored all
   the elements of some avoider set.
 \end{definition}
 
-Deciding the winner of an instance of the avoider-enforcer game is
-known to be a PSPACE-complete problem, even in the case where each
-avoider set has size 6 {\cite{GO2023}}. 
+Given an instance of the avoider-enforcer game and a player to move,
+it is known to be a PSPACE-complete problem to decide which player has
+a winning strategy. This remains true even in the case where each
+avoider set consists of exactly 6 cells {\cite{GO2023}}.
+
+\begin{remark}
+  The following is an equivalent description of the avoider-enforcer
+  game. Given a position $(C,\Aa)$, a move by avoider consists of
+  choosing some $c\in C$, and then the new position is $(C',\Aa')$,
+  where
+  \[
+  C' = C \setminus \s{c}
+  \quad\mbox{and}\quad
+  \Aa' = \s{A\setminus\s{c}\mid A\in\Aa}.
+  \]
+  A move by enforcer in position $(C,\Aa)$ consists of choosing some
+  $c\in C$, and then the new position is $(C'',\Aa'')$, where
+  \[
+  C'' = C \setminus \s{c}
+  \quad\mbox{and}\quad
+  \Aa'' = \s{A\mid \mbox{$A\in\Aa$ and $c\not\in A$}}.
+  \]
+  In other words, the avoider removes a cell from $C$ and from all
+  avoider sets, whereas the enforcer removes a cell from $C$ and
+  removes all avoider sets containing it. The game ends when
+  $C=\emptyset$. In this case, either $\Aa=\emptyset$, in which case
+  the avoider wins, or $\Aa=\s{\emptyset}$, in which case the enforcer
+  wins. 
+\end{remark}
 
 % ======================================================================
-\section{Proof of the main result}
+\section{Paintbucket on bipartite graphs}
 
+The game of Paintbucket on graphs was defined in the introduction. We
+now give an equivalent description where every connected component of
+a color is contracted to a single vertex.
+
+The game is played on a connected bipartite graph $(V_b, V_w, E)$,
+where $V_b$ and $V_w$ are finite sets of vertices that we call
+\emph{black} and \emph{white} vertices, respectively, and $E\seq
+V_b\times V_w$ is a set of edges, each of which connects a black
+vertex to a white one.
+
+A move by Black consists of choosing one white vertex $v$, coloring it
+black, and then immediately merging it with all of its (necessarily
+black) neighbors. More precisely, by ``merging'', we mean that all of
+the neighbors $w_1,\ldots,w_k$ of $v$ are deleted from the graph, and
+new edges are added between $v$ and all the (necessarily white)
+neighbors of $w_1,\ldots,w_k$. The resulting graph is again bipartite
+and connected. A move by White is defined dually. The game ends when
+the graph consists of a single vertex. Black wins if and only if the
+final vertex is black.  Equivalently, the winner is the player who
+made the last move.
+
+It is easy to see that this new description of Paintbucket on
+bipartite graphs is equivalent to Paintbucket on graphs. For example,
+Figure~\ref{fig:paintbucket-example}(c) shows the same game as
+Figure~\ref{fig:paintbucket-example}(a) and (b), played in this
+setting.
+
+% ======================================================================
+\section{Some lemmas}
+
+\begin{lemma}
+  Consider Paintbucket played on a bipartite graph $G$ with a
+  distinguished black vertex $v$ to which $k$ white leaves are
+  attached, as in Figure~\ref{fig:claw}.  Let $m$ be the number of
+  black vertices of $G$. Then if $m\leq k$, White has a first-player
+  winning strategy. Moreover, if $m<k$, White has a winning strategy
+  regardless of who goes first.
+\end{lemma}
+
+% ......................................................................
+\begin{figure}
+\begin{verbatim}
+   o o o o o
+    \ ... /
+     \   /
+       *
+      (G)
+\end{verbatim}        
+\caption{A bipartite graph with $k$ white leaves attached to a black
+    vertex.}
+  \label{fig:claw}
+\end{figure}
+% ......................................................................
+
+\begin{proof}
+  By induction on $m$. The base case occurs when $m=1$. In this case,
+  if it is White's turn, White plays at $v$ and wins. If it is Black's
+  turn, then by assumption, $1<k$, so $v$ has at least two
+  neighbors. No matter where Black plays, there is a unique black
+  vertex left and White wins on the next move.
+
+  For the induction step, we have $m>1$. If it is White's turn, White
+  plays at any black vertex other than $v$. Then $m$ decreases by $1$
+  and White wins by the induction hypothesis. If it is Black's turn,
+  then either Black plays one of the $k$ leaves attached to $v$, in
+  which case $k$ decreases by $1$, or Black plays elsewhere, in which
+  case $k$ stays the same and $m$ either stays the same or
+  decreases. In either case, White wins by the induction hypothesis.
+\end{proof}
 
 
 % ======================================================================
