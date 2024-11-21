@@ -424,6 +424,21 @@ setting.
   If White plays first, the situation is dual.
 \end{proof}
 
+\begin{lemma}\label{lem:neighbors}
+  In Paintbucket on a bipartite graph, if $n$ vertices have the same
+  neighbors and a player plays in one of them, the remaining ones
+  become leaves that share the same neighbor.
+\end{lemma}
+
+\begin{proof}
+  Suppose that $v_1,\ldots,v_n$ are black vertices that have the same
+  neighbors $u_1,\ldots,u_k$, and suppose White plays at $v_1$. Then
+  $v_1$ and $u_1,\ldots,u_k$ are all contracted into a single vertex
+  $u$, which becomes the unique neighbor of each of $v_2,\ldots,v_n$
+  in the resulting graph. So they all become leaves sharing the same
+  neighbor $u$.
+\end{proof}
+
 % ======================================================================
 \section{Proof of the main theorem}
 
@@ -451,36 +466,39 @@ C = \s{c_i \mid i\in\brac{I}}
 \Aa = \s{A_j \mid j\in\brac{J}}.
 \]
 The graph $G^{K,L}_{(C,\Aa)}$ will have vertices $u_i$, $v_i$, $w_k$,
-and $t_{j,\ell}$, where $i\in\brac{I}$, $j\in\brac{J}$,
+$t_{j,\ell}$, $s$, and $r$ where $i\in\brac{I}$, $j\in\brac{J}$,
 $k\in\brac{K}$, and $\ell\in\brac{L}$. We assume all of these vertices
-to be distinct.  Unless otherwise specified, in the following, indices
-$i$, $j$, $k$, and $\ell$ will always range over the sets $\brac{I}$,
-$\brac{J}$, $\brac{K}$, and $\brac{L}$, respectively. In
-$j\in\brac{J}$, we write $j-1$ for the previous element modulo
-$J$. With these notations, we define
+to be distinct. We refer to these vertices as being of \emph{type}
+$u$, $v$, $w$, $t$, $s$, and $r$, respectively. Unless otherwise
+specified, in the following, the indices $i$, $j$, $k$, and $\ell$
+will always range over the sets $\brac{I}$, $\brac{J}$, $\brac{K}$,
+and $\brac{L}$, respectively. With these notations, we define
 \[
 \begin{array}{lll}
-  V_b &=& \s{u_i} ~\cup~ \s{t_{j,\ell}}, \\
-  V_w &=& \s{v_i} ~\cup~ \s{w_k}, \\
-  E &=& \s{(u_i,w_1)} \\
-  && {}\cup \s{(u_i,v_i)} \\
+  V_b &=& \s{u_i} ~\cup~ \s{t_{j,\ell}} ~\cup~ \s{s}, \\
+  V_w &=& \s{v_i} ~\cup~ \s{w_k} ~\cup~ \s{r}, \\
+  E &=& \s{(u_i,v_i)} \\
+  && {}\cup \s{(u_i,r)} \\
   && {}\cup \s{(w_k,t_{j,\ell})} \\
+  && {}\cup \s{(w_k,s)} \\
+  && {}\cup \s{(r,t_{j,\ell})} \\
+  && {}\cup \s{(r,s)} \\
   && {}\cup \s{(t_{j,\ell},v_i) \mid c_i\in A_j} \\
-  && {}\cup \s{(t_{j,1},v_i) \mid c_i\in A_{j-1}}. \\
+  && {}\cup \s{(s,v_i)}.\\
 \end{array}
 \]
 The graph is shown schematically in Figure~\ref{fig:graph}. In words,
 it can be described as follows: for each cell $c_i$ of the
 avoider-enforcer game, we have a pair of a black vertex $u_i$ and a
 white vertex $v_i$, connected to each other by an edge. We also have a
-cluster of $K$ white vertices $w_1,\ldots,w_K$, of which only the
-first one is connected to all of the $u_i$. In addition, for each
-avoider set $A_j$, we have a cluster of $L$ black vertices
+cluster of $K$ white vertices $w_1,\ldots,w_K$. For each avoider set
+$A_j$, we have a cluster of $L$ black vertices
 $t_{j,1}\ldots,t_{j,L}$, which are connected to those $v_i$ such that
-$c_i\in A_j$. In addition, the first vertex $t_{j,1}$ of each of these
-clusters is connected to each $v_i$ such that $c_i\in A_{j-1}$, i.e.,
-to the members of the previous avoider set. Finally, all of the vertices
-$w_k$ and $t_{j,\ell}$ form a complete bipartite graph.
+$c_i\in A_j$. All of the vertices $w_k$ and $t_{j,\ell}$ form a
+complete bipartite graph. Finally, there is a \emph{universal} black
+vertex $s$ which is connected to all white vertices, and a
+\emph{universal} white vertex $r$ which is connected to all black
+vertices (including $s$).
 
 % ......................................................................
 \begin{figure}
@@ -497,7 +515,7 @@ We claim the following.
 
 \begin{claim}
   Consider an instance $(C,\Aa)$ of the avoider-enforcer game, and
-  assume that $K,L\geq |C|+3$.
+  assume that $K,L\geq |C|+2$.
   \begin{enumerate}\alphalabels
   \item If $|C|$ is even, White has a first-player winning strategy in
     the Paintbucket game $G^{K,L}_{(C,\Aa)}$ if and only if the
@@ -512,45 +530,59 @@ Before proving the claim, we consider the following notion of
 ``intended play'' for the Paintbucket game. Note that there are $I$
 pairs of vertices $\s{u_i,v_i}$. The intended play is that the first
 $I$ moves of the game occur on these vertices, with each pair being
-played on exactly once. The players are not obliged to play in the
+played in exactly once. The players are not obliged to play in the
 intended way, but we will show that any player who deviates from the
 intended play will lose the game immediately. This is proved in the
 next two lemmas. When a player deviates from intended play, we call it
 a \emph{shenanigan} by that player. In the following lemmas, we
-continue to assume that $K,L\geq |C|+3$.
+continue to assume that $K,L\geq |C|+2$.
 
 \begin{lemma}[Black shenanigans]
   Suppose it is Black's turn in the Paintbucket game on the graph
-  $G^{K,L}_{(C,\Aa)}$. If Black's next move is not in one of the
-  vertices $v_1,\ldots,v_K$, Black loses.
+  $G^{K,L}_{(C,\Aa)}$. If Black's next move is not in a vertex of type
+  $v$, Black loses.
 \end{lemma}
 
 \begin{proof}
-  If Black's move is not in one of the $v_i$, then it must be in one
-  of $w_1,\ldots,w_K$. Say Black moves in $w_k$. Since all of the
-  $t_{j,\ell}$ are neighbors of $w_k$, they all get contracted into a
-  single black vertex $t$. This turns all of the $w_{k'}$ where
-  $k'\not\in \s{1,k}$ into leaves. Hence, the results graph has at
-  least $K-2$ white leaves attached to a single vertex. Also note that
-  there are at most $I+1$ black vertices remaining in the graph,
-  namely $u_1,\ldots,u_I$, plus the single vertex $t$. By assumption,
-  $K\geq |C|+3$, so $I+1\leq K-2$. Then White wins by
+  There are two cases. If Black's move is in the universal vertex $r$,
+  then all black vertices will be contracted into a single vertex,
+  while at least $w_1,\ldots,w_K$ remain as white vertices. Then White
+  wins on the next move by playing the remaining black vertex.  This
+  leaves the case where Black's move is in a vertex of type $w$, say
+  in $w_k$. Since all of the vertices of types $t$ and $s$ are
+  neighbors of $w_k$, they all get contracted into a single black
+  vertex, which we may still call $s$. This turns all of the $w_{k'}$
+  where $k'\neq k$ into leaves by Lemma~\ref{lem:neighbors}. Hence,
+  the resulting graph has at least $K-1$ white leaves attached to the
+  single vertex $s$. Also note that there are at most $I+1$ black
+  vertices remaining in the graph, namely $u_1,\ldots,u_I$ and $s$. By
+  assumption, $K\geq |C|+2$, so $I+1\leq K-1$. Then White wins by
   Lemma~\ref{lem:claw}.
 \end{proof}
 
-\begin{lemma}[White shenanigan]
+\begin{lemma}[White shenanigans]
   Suppose it is White's turn in the Paintbucket game on the graph
-  $G^{K,L}_{(C,\Aa)}$ and $|C|>0$. If White next move is not in one
-  of the vertices $u_1,\ldots,u_K$, White loses.
+  $G^{K,L}_{(C,\Aa)}$ and $|\Aa|>0$. If White next move is not in a
+  vertex of type $u$, White loses.
 \end{lemma}
 
 \begin{proof}
-  If White's move is not in one of the $u_i$, then it must be in one
-  of the vertices of type $t$, say at $t_{j,\ell}$. 
+  There are two cases. If White's move is in the universal vertex $s$,
+  then all white vertices will be contracted into a single vertex,
+  while at least $L$ black vertices remain, namely
+  $t_{j,1},\ldots,t_{j,L}$, where $A_j\in\Aa$. Then Black wins on the
+  next move by playing in the remaining white vertex.  This leaves the
+  case where White's move is in a vertex of type $t$, say in
+  $t_{j,\ell}$. Since all of $w_1,\dots,w_L$ and $r$ are neighbors of
+  $t_{j,\ell}$, they will all be contracted into a single vertex,
+  which we may still call $r$. Since before White's move,
+  $t_{j,1},\ldots,t_{j,L}$ all had the same neighbors, the remaining
+  $L-1$ of them turn into leaves which share $r$ as a common neighbor.
+  Moreover, the resulting graph has at most $I+1$ white vertices
+  remaining, namely $v_1,\ldots,v_I$ and $r$. By assumption, $L\geq
+  |C|+2$, so $I+1\leq L-1$. Therefore, Black wins by the dual of
+  Lemma~\ref{lem:claw}.
 \end{proof}
-
-Todo: define ``type''
-
 
 
 
