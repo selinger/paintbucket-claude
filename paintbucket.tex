@@ -289,6 +289,7 @@ a given position of Paintbucket on graphs is PSPACE-complete.
 
 % ======================================================================
 \section{Avoider-enforcer games}
+\label{sec:ae-games}
 
 To show the PSPACE-completeness of Paintbucket on graphs, we will
 reduce a known PSPACE-complete problem to it. The problem that we will
@@ -297,14 +298,14 @@ use for this purpose is the decision problem for
 
 \begin{definition}
   An instance of the avoid-enforcer game is given by a pair $(C,\Aa)$,
-  where $C$ is a finite set of \emph{cells} and $\Aa$ is a set of
-  subsets of $C$, which we call the \emph{avoider sets}. The players,
-  who are called the \emph{avoider} and the \emph{enforcer}, alternate
-  taking turns. On each turn, a player claims one cell, which
-  afterwards cannot be claimed again (we can think of the players as
-  ``coloring'' the cells). The game finishes when all cells are
-  colored, and the avoider loses if and only if they have colored all
-  the elements of some avoider set.
+  where $C$ is a finite set of \emph{cells} and $\Aa=(A_j)_{j\in J}$
+  is a family of subsets of $C$, which we call the \emph{avoider
+    sets}. The players, who are called the \emph{avoider} and the
+  \emph{enforcer}, alternate taking turns. On each turn, a player
+  claims one cell, which afterwards cannot be claimed again (we can
+  think of the players as ``coloring'' the cells). The game finishes
+  when all cells are colored, and the avoider loses if and only if
+  they have colored all the elements of some avoider set.
 \end{definition}
 
 Given an instance of the avoider-enforcer game and a player to move,
@@ -320,14 +321,14 @@ avoider set consists of exactly 6 cells {\cite{GO2023}}.
   \[
   C' = C \setminus \s{c}
   \quad\mbox{and}\quad
-  \Aa' = \s{A\setminus\s{c}\mid A\in\Aa}.
+  \Aa' = (A_j\setminus\s{c})_{j\in J}
   \]
   A move by enforcer in position $(C,\Aa)$ consists of choosing some
   $c\in C$, and then the new position is $(C'',\Aa'')$, where
   \[
   C'' = C \setminus \s{c}
   \quad\mbox{and}\quad
-  \Aa'' = \s{A\mid \mbox{$A\in\Aa$ and $c\not\in A$}}.
+  \Aa'' = (A_j)_{j\in J,\,c\not\in A_j}.
   \]
   In other words, the avoider removes a cell from $C$ and from all
   avoider sets, whereas the enforcer removes a cell from $C$ and
@@ -452,27 +453,20 @@ consider the problem size to be the number of vertices of the graph
   PSPACE-complete.
 \end{theorem}
 
-We we prove the theorem by reducing the avoider-enforcer game to
+We prove the theorem by reducing the avoider-enforcer game to
 Paintbucket. Given an instance $(C,\Aa)$ of the avoider-enforcer game
-and natural numbers $K,L>0$, let $G^{K,L}_{(C,\Aa)}$ be
-the bipartite graph $(V_b,V_w,E)$ described as follows.
+and natural numbers $K,L$, we will define a connected bipartite graph
+$G^{K,L}_{(C,\Aa)}$ as follows.
 
-If $N$ is a natural number, we write $\brac{N}=\s{1,\ldots,N}$.
-Let $I=|C|$ and $J=|\Aa|$. We index the elements of these sets in some
-arbitrary way so that
-\[
-C = \s{c_i \mid i\in\brac{I}}
-\quad\mbox{and}\quad
-\Aa = \s{A_j \mid j\in\brac{J}}.
-\]
-The graph $G^{K,L}_{(C,\Aa)}$ will have vertices $u_i$, $v_i$, $w_k$,
-$t_{j,\ell}$, $s$, and $r$ where $i\in\brac{I}$, $j\in\brac{J}$,
-$k\in\brac{K}$, and $\ell\in\brac{L}$. We assume all of these vertices
-to be distinct. We refer to these vertices as being of \emph{type}
-$u$, $v$, $w$, $t$, $s$, and $r$, respectively. Unless otherwise
-specified, in the following, the indices $i$, $j$, $k$, and $\ell$
-will always range over the sets $\brac{I}$, $\brac{J}$, $\brac{K}$,
-and $\brac{L}$, respectively. With these notations, we define
+Let $C=\s{c_1,\ldots,c_I}$ and $\Aa=(A_j)_{j\in \s{1,\ldots,J}}$.
+From now on, unless otherwise specified, the indices $i$, $j$, $k$,
+and $\ell$ will always range over the sets $\s{1,\ldots,I}$,
+$\s{1,\ldots,J}$, $\s{1,\ldots,K}$, and $\s{1,\ldots,L}$,
+respectively. The graph $G^{K,L}_{(C,\Aa)}$ will have vertices $u_i$,
+$v_i$, $w_k$, $t_{j,\ell}$, $s$, and $r$. We assume all of these
+vertices to be distinct. We refer to these vertices as being of
+\emph{type} $u$, $v$, $w$, $t$, $s$, and $r$, respectively. We define
+$G^{K,L}_{(C,\Aa)}=(V_b,V_w,E)$, where
 \[
 \begin{array}{lll}
   V_b &=& \s{u_i} ~\cup~ \s{t_{j,\ell}} ~\cup~ \s{s}, \\
