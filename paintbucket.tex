@@ -313,7 +313,7 @@ it is known to be a PSPACE-complete problem to decide which player has
 a winning strategy. This remains true even in the case where each
 avoider set consists of exactly 6 cells {\cite{GO2023}}.
 
-\begin{remark}
+\begin{remark}\label{rem:alternate}
   The following is an equivalent description of the avoider-enforcer
   game. Given a position $(C,\Aa)$, a move by avoider consists of
   choosing some $c\in C$, and then the new position is $(C',\Aa')$,
@@ -403,7 +403,7 @@ setting.
   still at least one white leaf and White wins by playing $v$.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}\label{lem:complete}
   Consider Paintbucket played on the complete bipartite graph
   $K_{m,n}$, i.e., the bipartite graph with $m$ black vertices, $n$
   white vertices, and all possible edges. Then:
@@ -456,17 +456,17 @@ consider the problem size to be the number of vertices of the graph
 We prove the theorem by reducing the avoider-enforcer game to
 Paintbucket. Given an instance $(C,\Aa)$ of the avoider-enforcer game
 and natural numbers $K,L$, we will define a connected bipartite graph
-$G^{K,L}_{(C,\Aa)}$ as follows.
+$\G{K,L}{(C,\Aa)}$ as follows.
 
 Let $C=\s{c_1,\ldots,c_I}$ and $\Aa=(A_j)_{j\in \s{1,\ldots,J}}$.
 From now on, unless otherwise specified, the indices $i$, $j$, $k$,
 and $\ell$ will always range over the sets $\s{1,\ldots,I}$,
 $\s{1,\ldots,J}$, $\s{1,\ldots,K}$, and $\s{1,\ldots,L}$,
-respectively. The graph $G^{K,L}_{(C,\Aa)}$ will have vertices $u_i$,
+respectively. The graph $\G{K,L}{(C,\Aa)}$ will have vertices $u_i$,
 $v_i$, $w_k$, $t_{j,\ell}$, $s$, and $r$. We assume all of these
 vertices to be distinct. We refer to these vertices as being of
 \emph{type} $u$, $v$, $w$, $t$, $s$, and $r$, respectively. We define
-$G^{K,L}_{(C,\Aa)}=(V_b,V_w,E)$, where
+$\G{K,L}{(C,\Aa)}=(V_b,V_w,E)$, where
 \[
 \begin{array}{lll}
   V_b &=& \s{u_i} ~\cup~ \s{t_{j,\ell}} ~\cup~ \s{s}, \\
@@ -499,7 +499,7 @@ vertices (including $s$).
   \[
   \includegraphics[width=0.75\textwidth]{graph}
   \]
-  \caption{The graph $G^{K,L}_{(C,\Aa)}$. Here, we have assumed that
+  \caption{The graph $\G{K,L}{(C,\Aa)}$. Here, we have assumed that
     $A_1=\s{c_1,c_2}$ and $A_2=\s{c_2,c_3}$.}
   \label{fig:graph}
 \end{figure}
@@ -507,15 +507,15 @@ vertices (including $s$).
 
 We claim the following.
 
-\begin{claim}
+\begin{claim}\label{clm:main}
   Consider an instance $(C,\Aa)$ of the avoider-enforcer game, and
   assume that $K,L\geq |C|+2$.
   \begin{enumerate}\alphalabels
   \item If $|C|$ is even, White has a first-player winning strategy in
-    the Paintbucket game $G^{K,L}_{(C,\Aa)}$ if and only if the
+    the Paintbucket game $\G{K,L}{(C,\Aa)}$ if and only if the
     avoider has a first-player winning strategy in $(C,\Aa)$.
   \item If $|C|$ is odd, Black has a first-player winning strategy in
-    the Paintbucket game $G^{K,L}_{(C,\Aa)}$ if and only if the
+    the Paintbucket game $\G{K,L}{(C,\Aa)}$ if and only if the
     enforcer has a first-player winning strategy in $(C,\Aa)$.
   \end{enumerate}
 \end{claim}
@@ -533,7 +533,7 @@ continue to assume that $K,L\geq |C|+2$.
 
 \begin{lemma}[Black shenanigans]
   Suppose it is Black's turn in the Paintbucket game on the graph
-  $G^{K,L}_{(C,\Aa)}$. If Black's next move is not in a vertex of type
+  $\G{K,L}{(C,\Aa)}$. If Black's next move is not in a vertex of type
   $v$, Black loses.
 \end{lemma}
 
@@ -556,7 +556,7 @@ continue to assume that $K,L\geq |C|+2$.
 
 \begin{lemma}[White shenanigans]
   Suppose it is White's turn in the Paintbucket game on the graph
-  $G^{K,L}_{(C,\Aa)}$ and $|\Aa|>0$. If White next move is not in a
+  $\G{K,L}{(C,\Aa)}$ and $|\Aa|>0$. If White next move is not in a
   vertex of type $u$, White loses.
 \end{lemma}
 
@@ -578,7 +578,88 @@ continue to assume that $K,L\geq |C|+2$.
   Lemma~\ref{lem:claw}.
 \end{proof}
 
+\begin{lemma}[Simulation]
+  Consider an instance $(C,\Aa)$ of the avoider-enforcer game and let
+  $K,L$ be natural numbers. In the game of Paintbucket on the graph
+  $\G{K,L}{(C,\Aa)}$, if White moves at $u_i$, the resulting graph is
+  isomorphic to $\G{K,L}{(C',\Aa')}$, where
+  \[
+  C' = C \setminus \s{c}
+  \quad\mbox{and}\quad
+  \Aa' = (A_j\setminus\s{c})_{j\in J}
+  \]
+  Similary, if Black moves at $v_i$, the resulting graph is isomorphic
+  to $\G{K,L}{(C',\Aa')}$, where
+  \[
+  C'' = C \setminus \s{c}
+  \quad\mbox{and}\quad
+  \Aa'' = (A_j)_{j\in J,\,c\not\in A_j}.
+  \]
+  In other words, following Remark~\ref{rem:alternate}, these moves of
+  White and Black exactly mirror the corresponding move at $c_i$ in
+  $(C,\Aa)$ by the avoider and enforcer, respectively.
+\end{lemma}
 
+\begin{proof}
+  First, consider the White move at $u_i$. The vertex $u_i$ has
+  exactly two neighbors, namely $r$ and $v_i$. By the definition of
+  Paintbucket on bipartite graphs, the result of the move is to delete
+  $u_i$ and merge $v_i$ into $r$. Note that, since $r$ is a universal
+  vertex, all of the neighbors of $v_i$ are already neighbors of $r$,
+  so $r$ gains no new neighbors. The move is effectively equivalent to
+  deleting the pair of vertices $u_i,v_i$ from the graph, along with
+  all of their incident edges. This is exactly equivalent to removing
+  the cell $c$ from $C$ and all avoider sets.
+
+  Second, consider the Black move at $v_i$. The vertex $v_i$ has
+  several neighbors, namely $u_i$, $s$, and for each avoider set $A_j$
+  that contains $c_i$, all of the $t_{j,\ell}$. The effect of moving
+  at $v_i$ is to delete $v_i$ and merge all of its neighbors into a
+  single vertex, which we may still call $s$. Since $s$ is universal,
+  it already has all white vertices as neighbors, and therefore gains
+  no new neighbors. Thus, Black's move is equivalent to simply
+  deleting $v_i$, $u_i$, and all the clusters $\s{t_{j,\ell}}$
+  corresponding to avoider sets $A_j$ that contain $c_i$. This is
+  exactly equivalent to moving the cell $c$ from $C$ and removing all
+  avoider sets containing $c$.
+\end{proof}
+
+We are now ready to prove Claim~\ref{clm:main}.
+
+\begin{proof}[Proof of Claim~\ref{clm:main}]
+  Let $(C,\Aa)$ be an instance of the avoider-enforcer game, and
+  assume that $K,L \geq |C|+2$. We prove properties (a) and (b) by
+  simultaneously induction on $|C|$.
+
+  We consider three cases.
+
+  Case 1. Suppose $\Aa=\emptyset$. Since there are no avoider sets,
+  the avoider wins the avoider-enforcer game no matter how the players
+  play. We must show that White has a winning strategy in the
+  Paintbucket game on $\G{K,L}{(C,\Aa)}$. Since $\Aa=\emptyset$, there
+  are no vertices of type $t$. Therefore, the only neighbor of
+  $w_1,\ldots,w_K$ is $s$, so there are at least $K$ white leaves
+  attached to a single vertex. Also, the graph has at most $I+1$ black
+  vertices, namely $u_1,\ldots,u_I$ and $s$. We assumed $K\geq
+  |C|+2=I+2$, therefore $I+1<K$. Then White wins by
+  Lemma~\ref{lem:claw}, no matter whose turn it is.
+
+  Case 2. Suppose $C=\emptyset$ and $\Aa\neq\emptyset$. Then (b) is
+  vacuously true. To prove (a), first note that the avoider-enforcer
+  game is already finished and has been won by enforcer (since there
+  is an avoider set, which is necessarily empty, and which avoider has
+  therefore claimed all members of). We must therefore show that White
+  loses the game $\G{K,L}{(C,\Aa)}$, moving first. But since
+  $C=\emptyset$, there are no vertices of types $u$ or $v$. Thus, the
+  entire graph is a complete bipartite graph with $K+1$ white vertices
+  $r,w_1,\ldots,w_k$ and $JL+1$ black vertices $s,\s{t_{j,k}}$, where
+  $J=|\Aa|\geq 1$. Since $K,L\geq 2$ by assumption, we know by
+  Lemma~\ref{lem:complete} that the position is a first-player loss,
+  and so White loses.
+
+  Case 3. Suppose $|C|>0$ and $|\Aa|>0$. Then .... IH....Lemma...
+  
+\end{proof}
 
 % ======================================================================
 \bibliographystyle{abbrv}
