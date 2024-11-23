@@ -545,6 +545,7 @@ vertices (including $s$).
     \def\yc{-1}
     \def\ucoord#1#2{\yoffset-#1*\ya+#2*\yc}
     \def\voffset{3}
+    \def\vplusoffset{15}
     \def\bend{6}
     \def\tshift{-1mm}
     
@@ -584,12 +585,12 @@ vertices (including $s$).
     \foreach\i in {1,...,3} {
       \draw (\rcoord,0) .. controls +(0,-0.5*\bend) and +(-2*\bend,0) .. (0,\ucoord{\i}{0});
       \draw ((0,\ucoord{\i}{0}) -- ((\voffset,\ucoord{\i}{0});
-      \draw ((\voffset,\ucoord{\i}{0}) .. controls +(3*\bend,0) and +(0,-0.5*\bend) .. (\scoord,0);
+      \draw ((\voffset,\ucoord{\i}{0}) -- ((\vplusoffset,\ucoord{\i}{0}) .. controls +(2*\bend,0) and +(0,-0.5*\bend) .. (\scoord,0);
     }
     % r to uI to vI to s
     \draw (\rcoord,0) .. controls +(0,-0.5*\bend) and +(-2*\bend,0) .. (0,\ucoord{4}{1});
     \draw ((0,\ucoord{4}{1}) -- ((\voffset,\ucoord{4}{1});
-    \draw ((\voffset,\ucoord{4}{1}) .. controls +(3*\bend,0) and +(0,-0.5*\bend) .. (\scoord,0);
+    \draw ((\voffset,\ucoord{4}{1}) -- (\vplusoffset,\ucoord{4}{1}) .. controls +(2*\bend,0) and +(0,-0.5*\bend) .. (\scoord,0);
 
     % v to t1
     \foreach\i in {1,2} {
@@ -623,7 +624,7 @@ vertices (including $s$).
     \path (\rcoord,0) node[xshift=-1.5mm,below=\labelsep,anchor=base] {$r$};
     \path (\wcoord{0},0) node[below=\labelsep,anchor=base] {$w_1$};
     \path (\wcoord{2},0) node[below=\labelsep,anchor=base] {$\ldots$};
-    \path (\wcoord{4},0) node[below=\labelsep,anchor=base] {$w_k$};
+    \path (\wcoord{4},0) node[below=\labelsep,anchor=base] {$w_K$};
     \path (\tcoord{0}{0}{0},0) node[xshift=\tshift,above=\tlabelsep,anchor=base] {$t_{1,1}$};
     \path (\tcoord{0}{1}{0},0) node[xshift=\tshift,above=\tlabelsep,anchor=base] {$\ldots$};
     \path (\tcoord{0}{2}{0},0) node[xshift=\tshift,above=\tlabelsep,anchor=base] {$t_{1,k}$};
