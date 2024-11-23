@@ -465,29 +465,28 @@ consider the problem size to be the number of vertices of the graph
 
 We prove the theorem by reducing the avoider-enforcer game to
 Paintbucket. Given an instance $(C,\Aa)$ of the avoider-enforcer game
-and natural numbers $K,L$, we will define a connected bipartite graph
-$\G{K,L}{(C,\Aa)}$ as follows.
+and a natural numbers $K$, we will define a connected bipartite graph
+$\G{K}{(C,\Aa)}$ as follows.
 
 Let $C=\s{c_1,\ldots,c_I}$ and $\Aa=(A_j)_{j\in \s{1,\ldots,J}}$.
-From now on, unless otherwise specified, the indices $i$, $j$, $k$,
-and $\ell$ will always range over the sets $\s{1,\ldots,I}$,
-$\s{1,\ldots,J}$, $\s{1,\ldots,K}$, and $\s{1,\ldots,L}$,
-respectively. The graph $\G{K,L}{(C,\Aa)}$ will have vertices $u_i$,
-$v_i$, $w_k$, $t_{j,\ell}$, $s$, and $r$. We assume all of these
-vertices to be distinct. We refer to these vertices as being of
-\emph{type} $u$, $v$, $w$, $t$, $s$, and $r$, respectively. We define
-$\G{K,L}{(C,\Aa)}=(V_b,V_w,E)$, where
+From now on, unless otherwise specified, the indices $i$, $j$, and $k$
+will always range over the sets $\s{1,\ldots,I}$, $\s{1,\ldots,J}$,
+$\s{1,\ldots,K}$, respectively. The graph $\G{K}{(C,\Aa)}$ will have
+vertices $u_i$, $v_i$, $w_k$, $t_{j,k}$, $s$, and $r$. We assume all
+of these vertices to be distinct. We refer to these vertices as being
+of \emph{type} $u$, $v$, $w$, $t$, $s$, and $r$, respectively. We
+define $\G{K}{(C,\Aa)}=(V_b,V_w,E)$, where
 \[
 \begin{array}{lll}
   V_b &=& \s{v_i} ~\cup~ \s{w_k} ~\cup~ \s{r}, \\
-  V_w &=& \s{u_i} ~\cup~ \s{t_{j,\ell}} ~\cup~ \s{s}, \\
+  V_w &=& \s{u_i} ~\cup~ \s{t_{j,k}} ~\cup~ \s{s}, \\
   E &=& \s{(u_i,v_i)} \\
   && {}\cup \s{(u_i,r)} \\
-  && {}\cup \s{(w_k,t_{j,\ell})} \\
+  && {}\cup \s{(w_k,t_{j,k})} \\
   && {}\cup \s{(w_k,s)} \\
-  && {}\cup \s{(r,t_{j,\ell})} \\
+  && {}\cup \s{(r,t_{j,k})} \\
   && {}\cup \s{(r,s)} \\
-  && {}\cup \s{(t_{j,\ell},v_i) \mid c_i\in A_j} \\
+  && {}\cup \s{(t_{j,k},v_i) \mid c_i\in A_j} \\
   && {}\cup \s{(s,v_i)}.\\
 \end{array}
 \]
@@ -498,7 +497,7 @@ black vertex $v_i$, connected to each other by an edge. We also have a
 cluster of $K$ black vertices $w_1,\ldots,w_K$. For each avoider set
 $A_j$, we have a cluster of $L$ white vertices
 $t_{j,1}\ldots,t_{j,L}$, which are connected to those $v_i$ such that
-$c_i\in A_j$. All of the vertices $w_k$ and $t_{j,\ell}$ form a
+$c_i\in A_j$. All of the vertices $w_k$ and $t_{j,k}$ form a
 complete bipartite graph. Finally, there is a \emph{universal} white
 vertex $s$ which is connected to all black vertices, and a
 \emph{universal} black vertex $r$ which is connected to all white
@@ -509,7 +508,7 @@ vertices (including $s$).
   \[
   \includegraphics[width=0.75\textwidth]{graph}
   \]
-  \caption{The graph $\G{K,L}{(C,\Aa)}$. Here, we have assumed that
+  \caption{The graph $\G{K}{(C,\Aa)}$. Here, we have assumed that
     $A_1=\s{c_1,c_2}$ and $A_2=\s{c_2,c_3}$.}
   \label{fig:graph}
 \end{figure}
@@ -519,13 +518,13 @@ We claim the following.
 
 \begin{claim}\label{clm:main}
   Consider an instance $(C,\Aa)$ of the avoider-enforcer game, and
-  assume that $K,L\geq |C|+2$.
+  assume that $K\geq |C|+2$.
   \begin{enumerate}\alphalabels
   \item If $|C|$ is even, Black has a first-player winning strategy in
-    the Paintbucket game $\G{K,L}{(C,\Aa)}$ if and only if the
+    the Paintbucket game $\G{K}{(C,\Aa)}$ if and only if the
     avoider has a first-player winning strategy in $(C,\Aa)$.
   \item If $|C|$ is odd, Black has a second-player winning strategy in
-    the Paintbucket game $\G{K,L}{(C,\Aa)}$ if and only if the
+    the Paintbucket game $\G{K}{(C,\Aa)}$ if and only if the
     avoider has a second-player winning strategy in $(C,\Aa)$.
   \end{enumerate}
 \end{claim}
@@ -539,11 +538,11 @@ intended way, but we will show that any player who deviates from the
 intended play will lose the game immediately. This is proved in the
 next two lemmas. When a player deviates from intended play, we call it
 a \emph{shenanigan} by that player. In the following lemmas, we
-continue to assume that $K,L\geq |C|+2$.
+continue to assume that $K\geq |C|+2$.
 
 \begin{lemma}[White shenanigans]\label{lem:shenanigan-white}
   Suppose it is White's turn in the Paintbucket game on the graph
-  $\G{K,L}{(C,\Aa)}$. If White's next move is not in a vertex of type
+  $\G{K}{(C,\Aa)}$. If White's next move is not in a vertex of type
   $v$, White loses.
 \end{lemma}
 
@@ -566,7 +565,7 @@ continue to assume that $K,L\geq |C|+2$.
 
 \begin{lemma}[Black shenanigans]label{lem:shenanigan-black}
   Suppose it is Black's turn in the Paintbucket game on the graph
-  $\G{K,L}{(C,\Aa)}$ and $|\Aa|>0$. If Black next move is not in a
+  $\G{K}{(C,\Aa)}$ and $|\Aa|>0$. If Black next move is not in a
   vertex of type $u$, Black loses.
 \end{lemma}
 
@@ -577,8 +576,8 @@ continue to assume that $K,L\geq |C|+2$.
   $t_{j,1},\ldots,t_{j,L}$, where $A_j\in\Aa$. Then White wins on the
   next move by playing in the remaining black vertex.  This leaves the
   case where Black's move is in a vertex of type $t$, say in
-  $t_{j,\ell}$. Since all of $w_1,\dots,w_L$ and $r$ are neighbors of
-  $t_{j,\ell}$, they will all be contracted into a single vertex,
+  $t_{j,k}$. Since all of $w_1,\dots,w_L$ and $r$ are neighbors of
+  $t_{j,k}$, they will all be contracted into a single vertex,
   which we may still call $r$. Since before Black's move,
   $t_{j,1},\ldots,t_{j,L}$ all had the same neighbors, the remaining
   $L-1$ of them turn into leaves which share $r$ as a common neighbor.
@@ -590,16 +589,16 @@ continue to assume that $K,L\geq |C|+2$.
 
 \begin{lemma}[Simulation]\label{lem:simulation}
   Consider an instance $(C,\Aa)$ of the avoider-enforcer game and let
-  $K,L$ be natural numbers. In the game of Paintbucket on the graph
-  $\G{K,L}{(C,\Aa)}$, if Black moves at $u_i$, the resulting graph is
-  isomorphic to $\G{K,L}{(C',\Aa')}$, where
+  $K$ be natural numbers. In the game of Paintbucket on the graph
+  $\G{K}{(C,\Aa)}$, if Black moves at $u_i$, the resulting graph is
+  isomorphic to $\G{K}{(C',\Aa')}$, where
   \[
   C' = C \setminus \s{c}
   \quad\mbox{and}\quad
   \Aa' = (A_j\setminus\s{c})_{j\in J}
   \]
   Similary, if White moves at $v_i$, the resulting graph is isomorphic
-  to $\G{K,L}{(C',\Aa')}$, where
+  to $\G{K}{(C',\Aa')}$, where
   \[
   C'' = C \setminus \s{c}
   \quad\mbox{and}\quad
@@ -623,12 +622,12 @@ continue to assume that $K,L\geq |C|+2$.
 
   Second, consider the White move at $v_i$. The vertex $v_i$ has
   several neighbors, namely $u_i$, $s$, and for each avoider set $A_j$
-  that contains $c_i$, all of the $t_{j,\ell}$. The effect of moving
+  that contains $c_i$, all of the $t_{j,k}$. The effect of moving
   at $v_i$ is to delete $v_i$ and merge all of its neighbors into a
   single vertex, which we may still call $s$. Since $s$ is universal,
   it already has all black vertices as neighbors, and therefore gains
   no new neighbors. Thus, White's move is equivalent to simply
-  deleting $v_i$, $u_i$, and all the clusters $\s{t_{j,\ell}}$
+  deleting $v_i$, $u_i$, and all the clusters $\s{t_{j,k}}$
   corresponding to avoider sets $A_j$ that contain $c_i$. This is
   exactly equivalent to moving the cell $c$ from $C$ and removing all
   avoider sets containing $c$.
@@ -638,7 +637,7 @@ We are now ready to prove Claim~\ref{clm:main}.
 
 \begin{proof}[Proof of Claim~\ref{clm:main}]
   Let $(C,\Aa)$ be an instance of the avoider-enforcer game, and
-  assume that $K,L \geq |C|+2$. We prove properties (a) and (b) by
+  assume that $K \geq |C|+2$. We prove properties (a) and (b) by
   simultaneously induction on $|C|$.
 
   We consider three cases. See also Figure~\ref{fig:simulation}.
@@ -656,7 +655,7 @@ We are now ready to prove Claim~\ref{clm:main}.
   Case 1. Suppose $\Aa=\emptyset$. Since there are no avoider sets,
   the avoider wins the avoider-enforcer game no matter how the players
   play. We must show that Black has a winning strategy in the
-  Paintbucket game on $\G{K,L}{(C,\Aa)}$. Since $\Aa=\emptyset$, there
+  Paintbucket game on $\G{K}{(C,\Aa)}$. Since $\Aa=\emptyset$, there
   are no vertices of type $t$. Therefore, the only neighbor of
   $w_1,\ldots,w_K$ is $s$, so there are at least $K$ black leaves
   attached to a single vertex. Also, the graph has at most $I+1$ white
@@ -669,11 +668,11 @@ We are now ready to prove Claim~\ref{clm:main}.
   game is already finished and has been won by enforcer (since there
   is an avoider set, which is necessarily empty, and which avoider has
   therefore claimed all members of). We must therefore show that Black
-  loses the game $\G{K,L}{(C,\Aa)}$, moving first. But since
+  loses the game $\G{K}{(C,\Aa)}$, moving first. But since
   $C=\emptyset$, there are no vertices of types $u$ or $v$. Thus, the
   entire graph is a complete bipartite graph with $K+1$ black vertices
   $r,w_1,\ldots,w_k$ and $JL+1$ white vertices $s,\s{t_{j,k}}$, where
-  $J=|\Aa|\geq 1$. Since $K,L\geq 2$ by assumption, we know by
+  $J=|\Aa|\geq 1$. Since $K\geq 2$ by assumption, we know by
   Lemma~\ref{lem:complete} that the position is a first-player loss,
   and so Black loses.
 
@@ -681,14 +680,14 @@ We are now ready to prove Claim~\ref{clm:main}.
   even. By Lemma~\ref{lem:shenanigan-black}, Black has no possible
   winning moves in the Paintbucket game except at vertices of type
   $u$. We claim that $u_i$ is a winning move for Black in the
-  paintbucket game $\G{K,L}{(C,\Aa)}$ if and only if $c_i$ is a
+  paintbucket game $\G{K}{(C,\Aa)}$ if and only if $c_i$ is a
   winning move for the avoider in the avoider-enforcer game $(C,\Aa)$.
   Indeed, this follows from the simulation lemma and the induction
   hypothesis. Namely, if the avoider's move at $c_i$ results in the
   position $(C',\Aa')$, then Black's move at $u_i$ results in a
-  position that is isomorphic to $\G{K,L}{(C',\Aa')}$. The move at
+  position that is isomorphic to $\G{K}{(C',\Aa')}$. The move at
   $u_i$ is winning if and only if Black has a second player winning
-  strategy in $\G{K,L}{(C',\Aa')}$, which, by the induction hypothesis
+  strategy in $\G{K}{(C',\Aa')}$, which, by the induction hypothesis
   and the fact that $|C'|$ is odd, is the case if and only if the
   avoider has a second-player winning strategy in $(C',\Aa')$, which
   is the case if and only if the move at $c_i$ was winning.
@@ -701,11 +700,11 @@ Now we can prove the main theorem.
   It is easy to see that Paintbucket can be solved in polynomial
   space. To show PSPACE-hardness, consider any instance $(C,\Aa)$ of
   the avoider-enforcer game. We construct an instance of Paintbucket
-  as follows. Let $K=L=|C|+2$ and consider Paintbucket on the graph
-  $\G{K,L}{(C,\Aa)}$. Note that the size of this graph is polynomial
+  as follows. Let $K=|C|+2$ and consider Paintbucket on the graph
+  $\G{K}{(C,\Aa)}$. Note that the size of this graph is polynomial
   in the size fo the avoider-enforcer instance. Then by
   Claim~\ref{clm:main}, any algorithm that can determine the winner of
-  the game $\G{K,L}{(C,\Aa)}$ can also determine the winner of
+  the game $\G{K}{(C,\Aa)}$ can also determine the winner of
   $(C,\Aa)$; it follows that the decision problem for Paintbucket is
   at least as hard as the decision problem for the avoider-enforcer
   game. Therefore, it is PSPACE-hard.
