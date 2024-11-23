@@ -308,11 +308,6 @@ use for this purpose is the decision problem for
   they have colored all the elements of some avoider set.
 \end{definition}
 
-Given an instance of the avoider-enforcer game and a player to move,
-it is known to be a PSPACE-complete problem to decide which player has
-a winning strategy. This remains true even in the case where each
-avoider set consists of exactly 6 cells {\cite{GO2023}}.
-
 \begin{remark}\label{rem:alternate}
   The following is an equivalent description of the avoider-enforcer
   game. Given a position $(C,\Aa)$, a move by avoider consists of
@@ -336,6 +331,31 @@ avoider set consists of exactly 6 cells {\cite{GO2023}}.
   $C=\emptyset$. In this case, either $\Aa=\emptyset$, in which case
   the avoider wins, or $\Aa=\s{\emptyset}$, in which case the enforcer
   wins. 
+\end{remark}
+
+The decision problem for avoider-enforcer games is the following:
+given an instance $(C,\Aa)$ and a player to move, decide which player
+has a winning strategy. This problem is known to be PSPACE-complete,
+even in the case where each avoider set consists of exactly 6 cells
+{\cite{GO2023}}.
+
+\begin{remark}
+  The decision problem for avoider-enforcer games remains
+  PSPACE-complete even if we restrict the possible instances to those
+  where $|C|$ is even and the avoider moves first. Indeed, given a
+  position where enforcer moves first, we can simply add one
+  additional cell $c$ to $C$ and to none of the avoider sets, and let
+  the avoider move first; it is easy to see that it is in the
+  avoider's interest to play their first move at $c$, after which the
+  game is equivalent to what we started with. We can therefore assume
+  without loss of generality that avoider moves first. Now, consider
+  the case where $|C|$ is odd. We modify the game by adding one more
+  cell $c'$ and exactly one additional avoider set $\s{c'}$. Clearly,
+  the avoider loses if they ever play at $c'$; and it is also easy to
+  see that the enforcer prefers every other move to $c'$. Therefore,
+  we can assume without loss of generality that $c'$ will be the last
+  cell played; since it is the enforcer who plays last, this game is
+  equivalent to the one that we started with.
 \end{remark}
 
 % ======================================================================
@@ -842,17 +862,17 @@ Now we can prove the main theorem.
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
   It is easy to see that Paintbucket can be solved in polynomial
   space. To show PSPACE-hardness, consider any instance $(C,\Aa)$ of
-  the avoider-enforcer game. We construct an instance of Paintbucket
-  as follows. Let $K=|C|+2$ and consider Paintbucket on the graph
-  $\G{K}{(C,\Aa)}$. Note that the size of this graph is polynomial
-  in the size fo the avoider-enforcer instance. Then by
-  Claim~\ref{clm:main}, any algorithm that can determine the winner of
-  the game $\G{K}{(C,\Aa)}$ can also determine the winner of
-  $(C,\Aa)$; it follows that the decision problem for Paintbucket is
-  at least as hard as the decision problem for the avoider-enforcer
-  game. Therefore, it is PSPACE-hard.
-
-  Todo: Why is $|C|$ even???
+  the avoider-enforcer game and a player to move. As noted in
+  Remark~\ref{rem:blah}, we can assume without loss of generality that
+  $|C|$ is even and that the player to move is the avoider. We
+  construct an instance of Paintbucket as follows. Let $K=|C|+2$ and
+  consider Paintbucket on the graph $\G{K}{(C,\Aa)}$. Note that the
+  size of this graph is polynomial in the size fo the avoider-enforcer
+  instance. Then by Claim~\ref{clm:main}, any algorithm that can
+  determine the winner of the game $\G{K}{(C,\Aa)}$ can also determine
+  the winner of $(C,\Aa)$; it follows that the decision problem for
+  Paintbucket is at least as hard as the decision problem for the
+  avoider-enforcer game. Therefore, it is PSPACE-hard.
 \end{proof}
 
 % ======================================================================
