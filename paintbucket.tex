@@ -63,44 +63,44 @@ pixles, as in Figure~\ref{fig:paintbucket-example}(a).
     \def\offset{8cm}
     \def\yoffset{-6.5cm}
     \begin{scope}
-      \path (-2.5,1.5) node {(a)};
+      \path (-2,1) node {(a)};
       \begin{scope}
-        \fill[black] (0,0) rectangle (3,3);
+        \fill[black] (-0.5,-0.5) rectangle +(3,3);
         \whitesquare(0,0);
         \whitesquare(0,2);
         \whitesquare(1,1);
         \whitesquare(2,0);
         \whitesquare(2,2);
-        \draw[black] (0,0) rectangle (3,3);
-        \draw[->] (4,1.5) -- node[above]{Black} (7,1.5);
+        \draw[black] (-0.5,-0.5) rectangle +(3,3);
+        \draw[->] (3.5,1) -- node[above]{Black} (6.5,1);
       \end{scope}
       \begin{scope}[xshift=\offset]
-        \fill[black] (0,0) rectangle (3,3);
+        \fill[black] (-0.5,-0.5) rectangle +(3,3);
         \whitesquare(0,0);
         \whitesquare(0,2);
         \whitesquare(1,1);
         \whitesquare(2,0);
-        \draw[black] (0,0) rectangle (3,3);
-        \draw[->] (4,1.5) -- node[above]{White} (7,1.5);
+        \draw[black] (-0.5,-0.5) rectangle +(3,3);
+        \draw[->] (3.5,1) -- node[above]{White} (6.5,1);
       \end{scope}
       \begin{scope}[xshift={2*\offset}]
-        \fill[black] (0,0) rectangle (3,3);
+        \fill[black] (-0.5,-0.5) rectangle +(3,3);
         \whitesquare(0,0);
         \whitesquare(0,2);
         \whitesquare(1,1);
         \whitesquare(2,0);
         \whitesquare(1,0);
-        \draw[black] (0,0) rectangle (3,3);
-        \draw[->] (4,1.5) -- node[above]{Black} (7,1.5);
+        \draw[black] (-0.5,-0.5) rectangle +(3,3);
+        \draw[->] (3.5,1) -- node[above]{Black} (6.5,1);
       \end{scope}
       \begin{scope}[xshift={3*\offset}]
-        \fill[black] (0,0) rectangle (3,3);
+        \fill[black] (-0.5,-0.5) rectangle +(3,3);
         \whitesquare(0,2);
-        \draw[black] (0,0) rectangle (3,3);
-        \draw[->] (4,1.5) -- node[above]{White} (7,1.5);
+        \draw[black] (-0.5,-0.5) rectangle +(3,3);
+        \draw[->] (3.5,1) -- node[above]{White} (6.5,1);
       \end{scope}
       \begin{scope}[xshift={4*\offset}]
-        \fill[black] (0,0) rectangle (3,3);
+        \fill[black] (-0.5,-0.5) rectangle +(3,3);
         \whitesquare(0,0);
         \whitesquare(1,0);
         \whitesquare(2,0);
@@ -110,15 +110,15 @@ pixles, as in Figure~\ref{fig:paintbucket-example}(a).
         \whitesquare(0,2);
         \whitesquare(1,2);
         \whitesquare(2,2);
-        \draw[black] (0,0) rectangle (3,3);
+        \draw[black] (-0.5,-0.5) rectangle +(3,3);
       \end{scope}
     \end{scope}
     \begin{scope}[yshift=\yoffset]
-      \path (-2.5,1.5) node {(b)};
+      \path (-2,1) node {(b)};
       \begin{scope}
         \foreach\i in {0,...,2} {
-          \draw (0.5,\i+0.5) -- (2.5,\i+0.5);
-          \draw (\i+0.5,0.5) -- (\i+0.5,2.5);
+          \draw (0,\i) -- (2,\i+0);
+          \draw (\i,0) -- (\i,2);
         }
         \blackvertex(0,0);
         \blackvertex(0,1);
@@ -134,12 +134,12 @@ pixles, as in Figure~\ref{fig:paintbucket-example}(a).
         \whitevertex(1,1);
         \whitevertex(2,0);
         \whitevertex(2,2);
-        \draw[->] (4,1.5) -- node[above]{Black} (7,1.5);
+        \draw[->] (3.5,1) -- node[above]{Black} (6.5,1);
       \end{scope}
       \begin{scope}[xshift=\offset]
         \foreach\i in {0,...,2} {
-          \draw (0.5,\i+0.5) -- (2.5,\i+0.5);
-          \draw (\i+0.5,0.5) -- (\i+0.5,2.5);
+          \draw (0,\i) -- (2,\i+0);
+          \draw (\i,0) -- (\i,2);
         }
         \blackvertex(0,0);
         \blackvertex(0,1);
@@ -154,12 +154,12 @@ pixles, as in Figure~\ref{fig:paintbucket-example}(a).
         \whitevertex(0,2);
         \whitevertex(1,1);
         \whitevertex(2,0);
-        \draw[->] (4,1.5) -- node[above]{White} (7,1.5);
+        \draw[->] (3.5,1) -- node[above]{White} (6.5,1);
       \end{scope}
       \begin{scope}[xshift={2*\offset}]
         \foreach\i in {0,...,2} {
-          \draw (0.5,\i+0.5) -- (2.5,\i+0.5);
-          \draw (\i+0.5,0.5) -- (\i+0.5,2.5);
+          \draw (0,\i) -- (2,\i+0);
+          \draw (\i,0) -- (\i,2);
         }
         \blackvertex(0,0);
         \blackvertex(0,1);
@@ -175,12 +175,12 @@ pixles, as in Figure~\ref{fig:paintbucket-example}(a).
         \whitevertex(1,1);
         \whitevertex(2,0);
         \whitevertex(1,0);
-        \draw[->] (4,1.5) -- node[above]{Black} (7,1.5);
+        \draw[->] (3.5,1) -- node[above]{Black} (6.5,1);
       \end{scope}
       \begin{scope}[xshift={3*\offset}]
         \foreach\i in {0,...,2} {
-          \draw (0.5,\i+0.5) -- (2.5,\i+0.5);
-          \draw (\i+0.5,0.5) -- (\i+0.5,2.5);
+          \draw (0,\i) -- (2,\i+0);
+          \draw (\i,0) -- (\i,2);
         }
         \blackvertex(0,0);
         \blackvertex(0,1);
@@ -192,12 +192,12 @@ pixles, as in Figure~\ref{fig:paintbucket-example}(a).
         \blackvertex(2,1);
         \blackvertex(2,2);
         \whitevertex(0,2);
-        \draw[->] (4,1.5) -- node[above]{White} (7,1.5);
+        \draw[->] (3.5,1) -- node[above]{White} (6.5,1);
       \end{scope}
       \begin{scope}[xshift={4*\offset}]
         \foreach\i in {0,...,2} {
-          \draw (0.5,\i+0.5) -- (2.5,\i+0.5);
-          \draw (\i+0.5,0.5) -- (\i+0.5,2.5);
+          \draw (0,\i) -- (2,\i+0);
+          \draw (\i,0) -- (\i,2);
         }
         \blackvertex(0,0);
         \blackvertex(0,1);
@@ -220,11 +220,11 @@ pixles, as in Figure~\ref{fig:paintbucket-example}(a).
       \end{scope}
     \end{scope}
     \begin{scope}[yshift=2*\yoffset]
-      \path (-2.5,1.5) node {(c)};
+      \path (-2,1) node {(c)};
       \begin{scope}
         \foreach\i in {0,...,2} {
-          \draw (0.5,\i+0.5) -- (2.5,\i+0.5);
-          \draw (\i+0.5,0.5) -- (\i+0.5,2.5);
+          \draw (0,\i) -- (2,\i+0);
+          \draw (\i,0) -- (\i,2);
         }
         \blackvertex(0,1);
         \blackvertex(1,0);
@@ -235,7 +235,7 @@ pixles, as in Figure~\ref{fig:paintbucket-example}(a).
         \whitevertex(1,1);
         \whitevertex(2,0);
         \whitevertex(2,2);
-        \draw[->] (4,1.5) -- node[above]{Black} (7,1.5);
+        \draw[->] (3.5,1) -- node[above]{Black} (6.5,1);
       \end{scope}
       \begin{scope}[xshift=\offset]
         \edge(0,0)(0,2);
@@ -252,7 +252,7 @@ pixles, as in Figure~\ref{fig:paintbucket-example}(a).
         \whitevertex(0,2);
         \whitevertex(1,1);
         \whitevertex(2,0);
-        \draw[->] (4,1.5) -- node[above]{White} (7,1.5);
+        \draw[->] (3.5,1) -- node[above]{White} (6.5,1);
       \end{scope}
       \begin{scope}[xshift={2*\offset}]
         \edge(0,1)(0,2);
@@ -263,13 +263,13 @@ pixles, as in Figure~\ref{fig:paintbucket-example}(a).
         \blackvertex(2,2);
         \whitevertex(1,0);
         \whitevertex(0,2);
-        \draw[->] (4,1.5) -- node[above]{Black} (7,1.5);
+        \draw[->] (3.5,1) -- node[above]{Black} (6.5,1);
       \end{scope}
       \begin{scope}[xshift={3*\offset}]
         \edge(0,2)(1,0);
         \blackvertex(1,0);
         \whitevertex(0,2);
-        \draw[->] (4,1.5) -- node[above]{White} (7,1.5);
+        \draw[->] (3.5,1) -- node[above]{White} (6.5,1);
       \end{scope}
       \begin{scope}[xshift={4*\offset}]
         \whitevertex(1,0);
@@ -382,14 +382,24 @@ setting.
 
 % ......................................................................
 \begin{figure}
-\begin{verbatim}
-   o o o o o
-    \ ... /
-     \   /
-       *
-      (G)
-\end{verbatim}        
-\caption{A bipartite graph with $k$ black leaves attached to a white
+  \[
+  \begin{tikzpicture}[scale=0.3]
+    \def\v{3}
+    \def\w{1.5}
+    \draw (0,0) -- (-2*\w,\v) node[above=1mm] {$1$};
+    \draw (0,0) -- (-1*\w,\v) node[above=1mm] {$2$};
+    \draw (0,0) -- (0*\w,\v) node[above=1mm] {$3$};
+    \draw (0,0) -- (2*\w,\v) node[above=1mm] {$k$};
+    \draw (0,-1) circle [x radius=2, y radius=1] node {$G$};
+    \blackvertex(-2*\w,\v);
+    \blackvertex(-1*\w,\v);
+    \blackvertex(0*\w,\v);
+    \path (1*\w,\v) node {$\cdots$};
+    \blackvertex(2*\w,\v);
+    \whitevertex(0,0);
+  \end{tikzpicture}
+  \]
+  \caption{A bipartite graph with $k$ black leaves attached to a white
     vertex.}
   \label{fig:claw}
 \end{figure}
@@ -635,11 +645,11 @@ We are now ready to prove Claim~\ref{clm:main}.
 
 % ......................................................................
 \begin{figure}
-\[
-\includegraphics[width=0.7\textwidth]{simulation}
-\]
-\caption{Schematic representation of the proof of Claim~\ref{clm:main}}
-\label{fig:schematic}
+  \[
+  \includegraphics[width=0.7\textwidth]{simulation}
+  \]
+  \caption{Schematic representation of the proof of Claim~\ref{clm:main}}
+  \label{fig:schematic}
 \end{figure}
 % ......................................................................
 
