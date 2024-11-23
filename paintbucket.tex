@@ -15,7 +15,7 @@
 
 \begin{abstract}
   The game of Paintbucket was recently introduced by Amundsen and
-  Erickson. It is played on a rectangular grid of black and white
+  Erickson. It is played on a rectangular grid of white and black
   pixels. The players alternately fill in one of their opponent's
   connected components with their own color, until the entire board is
   just a single color. The last player wins. It is not currently known
@@ -30,8 +30,8 @@
 \section{Introduction}
 
 The game of Paintbucket was recently introduced by Amundsen and
-Erickson {\cite{AE2022}}. It is played on a rectangular grid of black
-and white pixels. The players alternately fill in one of their
+Erickson {\cite{AE2022}}. It is played on a rectangular grid of white
+and black pixels. The players alternately fill in one of their
 opponent's connected components with their own color, until the entire
 board is just a single color. The player who makes the final move
 wins. An example of a game of Paintbucket is shown in
@@ -43,11 +43,11 @@ In this paper, we consider a natural generalization of Paintbucket
 that is played on an arbitrary simple graph. Consider a simple
 undirected graph $G$, given by a set $V$ of vertices and a set $E$ of
 edges, where every edge is a set of exactly two vertices.  We
-initially assign a color, black or white, to every vertex. Two black
+initially assign a color, white or black, to every vertex. Two white
 vertices are connected if there is a path (of length zero or greater)
-between them that only passes through black vertices. A \emph{black
-  group} is a non-empty connected component of black vertices, i.e., a
-maximal connected set of black vertices. White groups are defined
+between them that only passes through white vertices. A \emph{white
+  group} is a non-empty connected component of white vertices, i.e., a
+maximal connected set of white vertices. Black groups are defined
 analogously. A move by a player consists of picking one of the
 opponent's groups and flipping the colors of all the vertices in it.
 The winner is again the player who makes the last move.  Note that
@@ -348,18 +348,18 @@ a color is contracted to a single vertex.
 The game is played on a connected bipartite graph $(V_b, V_w, E)$,
 where $V_b$ and $V_w$ are finite sets of vertices that we call
 \emph{black} and \emph{white} vertices, respectively, and $E\seq
-V_b\times V_w$ is a set of edges, each of which connects a black
-vertex to a white one.
+V_b\times V_w$ is a set of edges, each of which connects a white
+vertex to a black one.
 
-A move by Black consists of choosing one white vertex $v$, coloring it
-black, and then immediately merging it with all of its (necessarily
-black) neighbors. More precisely, by ``merging'', we mean that all of
+A move by White consists of choosing one black vertex $v$, coloring it
+white, and then immediately merging it with all of its (necessarily
+white) neighbors. More precisely, by ``merging'', we mean that all of
 the neighbors $w_1,\ldots,w_k$ of $v$ are deleted from the graph, and
-new edges are added between $v$ and all the (necessarily white)
+new edges are added between $v$ and all the (necessarily black)
 neighbors of $w_1,\ldots,w_k$. The resulting graph is again bipartite
-and connected. A move by White is defined dually. The game ends when
-the graph consists of a single vertex. Black wins if and only if the
-final vertex is black.  Equivalently, the winner is the player who
+and connected. A move by Black is defined dually. The game ends when
+the graph consists of a single vertex. White wins if and only if the
+final vertex is white.  Equivalently, the winner is the player who
 made the last move.
 
 It is easy to see that this new description of Paintbucket on
@@ -373,10 +373,10 @@ setting.
 
 \begin{lemma}\label{lem:claw}
   Consider Paintbucket played on a bipartite graph $G$ with a
-  distinguished black vertex $v$ to which $k$ white leaves are
+  distinguished white vertex $v$ to which $k$ black leaves are
   attached, as in Figure~\ref{fig:claw}.  Let $m$ be the number of
-  black vertices of $G$. Then if $m\leq k$, White has a first-player
-  winning strategy. Moreover, if $m<k$, White has a winning strategy
+  white vertices of $G$. Then if $m\leq k$, Black has a first-player
+  winning strategy. Moreover, if $m<k$, Black has a winning strategy
   regardless of who goes first.
 \end{lemma}
 
@@ -389,29 +389,29 @@ setting.
        *
       (G)
 \end{verbatim}        
-\caption{A bipartite graph with $k$ white leaves attached to a black
+\caption{A bipartite graph with $k$ black leaves attached to a white
     vertex.}
   \label{fig:claw}
 \end{figure}
 % ......................................................................
 
 \begin{proof}
-  White's strategy is to play anywhere except $v$, unless $v$ is the
-  only remaining black vertex. Therefore, each time White plays, $m$
-  decreases by exactly $1$. Each time Black plays, $k$ decreases by at
-  most $1$. Therefore, when $m=1$ and it's White's turn, there is
-  still at least one white leaf and White wins by playing $v$.
+  Black's strategy is to play anywhere except $v$, unless $v$ is the
+  only remaining white vertex. Therefore, each time Black plays, $m$
+  decreases by exactly $1$. Each time White plays, $k$ decreases by at
+  most $1$. Therefore, when $m=1$ and it's Black's turn, there is
+  still at least one black leaf and Black wins by playing $v$.
 \end{proof}
 
 \begin{lemma}\label{lem:complete}
   Consider Paintbucket played on the complete bipartite graph
-  $K_{m,n}$, i.e., the bipartite graph with $m$ black vertices, $n$
-  white vertices, and all possible edges. Then:
+  $K_{m,n}$, i.e., the bipartite graph with $m$ white vertices, $n$
+  black vertices, and all possible edges. Then:
   \begin{enumerate}\alphalabels
   \item If $m,n>1$, the position is a second player win.
-  \item If $m=1$ and $n>1$, the position is winning for White,
+  \item If $m=1$ and $n>1$, the position is winning for Black,
     no matter who goes first.
-  \item If $m>1$ and $n=1$, the position is winning for Black,
+  \item If $m>1$ and $n=1$, the position is winning for White,
     no matter who goes first.
   \item If $m=n=1$, the position is a first-player win.
   \end{enumerate}
@@ -419,10 +419,10 @@ setting.
 
 \begin{proof}
   (d) is obvious, and (b) and (c) follow by Lemma~\ref{lem:claw} and
-  its dual. To prove (a), note that if Black plays first, Black
-  collapses all black vertices and leaves at least one white vertex
-  remaining. White wins by playing at the only remaining black vertex.
-  If White plays first, the situation is dual.
+  its dual. To prove (a), note that if White plays first, White
+  collapses all white vertices and leaves at least one black vertex
+  remaining. Black wins by playing at the only remaining white vertex.
+  If Black plays first, the situation is dual.
 \end{proof}
 
 \begin{lemma}\label{lem:neighbors}
@@ -432,8 +432,8 @@ setting.
 \end{lemma}
 
 \begin{proof}
-  Suppose that $v_1,\ldots,v_n$ are black vertices that have the same
-  neighbors $u_1,\ldots,u_k$, and suppose White plays at $v_1$. Then
+  Suppose that $v_1,\ldots,v_n$ are white vertices that have the same
+  neighbors $u_1,\ldots,u_k$, and suppose Black plays at $v_1$. Then
   $v_1$ and $u_1,\ldots,u_k$ are all contracted into a single vertex
   $u$, which becomes the unique neighbor of each of $v_2,\ldots,v_n$
   in the resulting graph. So they all become leaves sharing the same
@@ -469,8 +469,8 @@ vertices to be distinct. We refer to these vertices as being of
 $\G{K,L}{(C,\Aa)}=(V_b,V_w,E)$, where
 \[
 \begin{array}{lll}
-  V_b &=& \s{u_i} ~\cup~ \s{t_{j,\ell}} ~\cup~ \s{s}, \\
-  V_w &=& \s{v_i} ~\cup~ \s{w_k} ~\cup~ \s{r}, \\
+  V_b &=& \s{v_i} ~\cup~ \s{w_k} ~\cup~ \s{r}, \\
+  V_w &=& \s{u_i} ~\cup~ \s{t_{j,\ell}} ~\cup~ \s{s}, \\
   E &=& \s{(u_i,v_i)} \\
   && {}\cup \s{(u_i,r)} \\
   && {}\cup \s{(w_k,t_{j,\ell})} \\
@@ -483,15 +483,15 @@ $\G{K,L}{(C,\Aa)}=(V_b,V_w,E)$, where
 \]
 The graph is shown schematically in Figure~\ref{fig:graph}. In words,
 it can be described as follows: for each cell $c_i$ of the
-avoider-enforcer game, we have a pair of a black vertex $u_i$ and a
-white vertex $v_i$, connected to each other by an edge. We also have a
-cluster of $K$ white vertices $w_1,\ldots,w_K$. For each avoider set
-$A_j$, we have a cluster of $L$ black vertices
+avoider-enforcer game, we have a pair of a white vertex $u_i$ and a
+black vertex $v_i$, connected to each other by an edge. We also have a
+cluster of $K$ black vertices $w_1,\ldots,w_K$. For each avoider set
+$A_j$, we have a cluster of $L$ white vertices
 $t_{j,1}\ldots,t_{j,L}$, which are connected to those $v_i$ such that
 $c_i\in A_j$. All of the vertices $w_k$ and $t_{j,\ell}$ form a
-complete bipartite graph. Finally, there is a \emph{universal} black
-vertex $s$ which is connected to all white vertices, and a
-\emph{universal} white vertex $r$ which is connected to all black
+complete bipartite graph. Finally, there is a \emph{universal} white
+vertex $s$ which is connected to all black vertices, and a
+\emph{universal} black vertex $r$ which is connected to all white
 vertices (including $s$).
 
 % ......................................................................
@@ -511,10 +511,10 @@ We claim the following.
   Consider an instance $(C,\Aa)$ of the avoider-enforcer game, and
   assume that $K,L\geq |C|+2$.
   \begin{enumerate}\alphalabels
-  \item If $|C|$ is even, White has a first-player winning strategy in
+  \item If $|C|$ is even, Black has a first-player winning strategy in
     the Paintbucket game $\G{K,L}{(C,\Aa)}$ if and only if the
     avoider has a first-player winning strategy in $(C,\Aa)$.
-  \item If $|C|$ is odd, White has a second-player winning strategy in
+  \item If $|C|$ is odd, Black has a second-player winning strategy in
     the Paintbucket game $\G{K,L}{(C,\Aa)}$ if and only if the
     avoider has a second-player winning strategy in $(C,\Aa)$.
   \end{enumerate}
@@ -531,64 +531,64 @@ next two lemmas. When a player deviates from intended play, we call it
 a \emph{shenanigan} by that player. In the following lemmas, we
 continue to assume that $K,L\geq |C|+2$.
 
-\begin{lemma}[Black shenanigans]\label{lem:shenanigan-black}
-  Suppose it is Black's turn in the Paintbucket game on the graph
-  $\G{K,L}{(C,\Aa)}$. If Black's next move is not in a vertex of type
-  $v$, Black loses.
+\begin{lemma}[White shenanigans]\label{lem:shenanigan-white}
+  Suppose it is White's turn in the Paintbucket game on the graph
+  $\G{K,L}{(C,\Aa)}$. If White's next move is not in a vertex of type
+  $v$, White loses.
 \end{lemma}
 
 \begin{proof}
-  There are two cases. If Black's move is in the universal vertex $r$,
-  then all black vertices will be contracted into a single vertex,
-  while at least $w_1,\ldots,w_K$ remain as white vertices. Then White
-  wins on the next move by playing the remaining black vertex.  This
-  leaves the case where Black's move is in a vertex of type $w$, say
+  There are two cases. If White's move is in the universal vertex $r$,
+  then all white vertices will be contracted into a single vertex,
+  while at least $w_1,\ldots,w_K$ remain as black vertices. Then Black
+  wins on the next move by playing the remaining white vertex.  This
+  leaves the case where White's move is in a vertex of type $w$, say
   in $w_k$. Since all of the vertices of types $t$ and $s$ are
-  neighbors of $w_k$, they all get contracted into a single black
+  neighbors of $w_k$, they all get contracted into a single white
   vertex, which we may still call $s$. This turns all of the $w_{k'}$
   where $k'\neq k$ into leaves by Lemma~\ref{lem:neighbors}. Hence,
-  the resulting graph has at least $K-1$ white leaves attached to the
-  single vertex $s$. Also note that there are at most $I+1$ black
+  the resulting graph has at least $K-1$ black leaves attached to the
+  single vertex $s$. Also note that there are at most $I+1$ white
   vertices remaining in the graph, namely $u_1,\ldots,u_I$ and $s$. By
-  assumption, $K\geq |C|+2$, so $I+1\leq K-1$. Then White wins by
+  assumption, $K\geq |C|+2$, so $I+1\leq K-1$. Then Black wins by
   Lemma~\ref{lem:claw}.
 \end{proof}
 
-\begin{lemma}[White shenanigans]label{lem:shenanigan-white}
-  Suppose it is White's turn in the Paintbucket game on the graph
-  $\G{K,L}{(C,\Aa)}$ and $|\Aa|>0$. If White next move is not in a
-  vertex of type $u$, White loses.
+\begin{lemma}[Black shenanigans]label{lem:shenanigan-black}
+  Suppose it is Black's turn in the Paintbucket game on the graph
+  $\G{K,L}{(C,\Aa)}$ and $|\Aa|>0$. If Black next move is not in a
+  vertex of type $u$, Black loses.
 \end{lemma}
 
 \begin{proof}
-  There are two cases. If White's move is in the universal vertex $s$,
-  then all white vertices will be contracted into a single vertex,
-  while at least $L$ black vertices remain, namely
-  $t_{j,1},\ldots,t_{j,L}$, where $A_j\in\Aa$. Then Black wins on the
-  next move by playing in the remaining white vertex.  This leaves the
-  case where White's move is in a vertex of type $t$, say in
+  There are two cases. If Black's move is in the universal vertex $s$,
+  then all black vertices will be contracted into a single vertex,
+  while at least $L$ white vertices remain, namely
+  $t_{j,1},\ldots,t_{j,L}$, where $A_j\in\Aa$. Then White wins on the
+  next move by playing in the remaining black vertex.  This leaves the
+  case where Black's move is in a vertex of type $t$, say in
   $t_{j,\ell}$. Since all of $w_1,\dots,w_L$ and $r$ are neighbors of
   $t_{j,\ell}$, they will all be contracted into a single vertex,
-  which we may still call $r$. Since before White's move,
+  which we may still call $r$. Since before Black's move,
   $t_{j,1},\ldots,t_{j,L}$ all had the same neighbors, the remaining
   $L-1$ of them turn into leaves which share $r$ as a common neighbor.
-  Moreover, the resulting graph has at most $I+1$ white vertices
+  Moreover, the resulting graph has at most $I+1$ black vertices
   remaining, namely $v_1,\ldots,v_I$ and $r$. By assumption, $L\geq
-  |C|+2$, so $I+1\leq L-1$. Therefore, Black wins by the dual of
+  |C|+2$, so $I+1\leq L-1$. Therefore, White wins by the dual of
   Lemma~\ref{lem:claw}.
 \end{proof}
 
 \begin{lemma}[Simulation]\label{lem:simulation}
   Consider an instance $(C,\Aa)$ of the avoider-enforcer game and let
   $K,L$ be natural numbers. In the game of Paintbucket on the graph
-  $\G{K,L}{(C,\Aa)}$, if White moves at $u_i$, the resulting graph is
+  $\G{K,L}{(C,\Aa)}$, if Black moves at $u_i$, the resulting graph is
   isomorphic to $\G{K,L}{(C',\Aa')}$, where
   \[
   C' = C \setminus \s{c}
   \quad\mbox{and}\quad
   \Aa' = (A_j\setminus\s{c})_{j\in J}
   \]
-  Similary, if Black moves at $v_i$, the resulting graph is isomorphic
+  Similary, if White moves at $v_i$, the resulting graph is isomorphic
   to $\G{K,L}{(C',\Aa')}$, where
   \[
   C'' = C \setminus \s{c}
@@ -596,12 +596,12 @@ continue to assume that $K,L\geq |C|+2$.
   \Aa'' = (A_j)_{j\in J,\,c\not\in A_j}.
   \]
   In other words, following Remark~\ref{rem:alternate}, these moves of
-  White and Black exactly mirror the corresponding move at $c_i$ in
+  Black and White exactly mirror the corresponding move at $c_i$ in
   $(C,\Aa)$ by the avoider and enforcer, respectively.
 \end{lemma}
 
 \begin{proof}
-  First, consider the White move at $u_i$. The vertex $u_i$ has
+  First, consider the Black move at $u_i$. The vertex $u_i$ has
   exactly two neighbors, namely $r$ and $v_i$. By the definition of
   Paintbucket on bipartite graphs, the result of the move is to delete
   $u_i$ and merge $v_i$ into $r$. Note that, since $r$ is a universal
@@ -611,13 +611,13 @@ continue to assume that $K,L\geq |C|+2$.
   all of their incident edges. This is exactly equivalent to removing
   the cell $c$ from $C$ and all avoider sets.
 
-  Second, consider the Black move at $v_i$. The vertex $v_i$ has
+  Second, consider the White move at $v_i$. The vertex $v_i$ has
   several neighbors, namely $u_i$, $s$, and for each avoider set $A_j$
   that contains $c_i$, all of the $t_{j,\ell}$. The effect of moving
   at $v_i$ is to delete $v_i$ and merge all of its neighbors into a
   single vertex, which we may still call $s$. Since $s$ is universal,
-  it already has all white vertices as neighbors, and therefore gains
-  no new neighbors. Thus, Black's move is equivalent to simply
+  it already has all black vertices as neighbors, and therefore gains
+  no new neighbors. Thus, White's move is equivalent to simply
   deleting $v_i$, $u_i$, and all the clusters $\s{t_{j,\ell}}$
   corresponding to avoider sets $A_j$ that contain $c_i$. This is
   exactly equivalent to moving the cell $c$ from $C$ and removing all
@@ -645,39 +645,39 @@ We are now ready to prove Claim~\ref{clm:main}.
 
   Case 1. Suppose $\Aa=\emptyset$. Since there are no avoider sets,
   the avoider wins the avoider-enforcer game no matter how the players
-  play. We must show that White has a winning strategy in the
+  play. We must show that Black has a winning strategy in the
   Paintbucket game on $\G{K,L}{(C,\Aa)}$. Since $\Aa=\emptyset$, there
   are no vertices of type $t$. Therefore, the only neighbor of
-  $w_1,\ldots,w_K$ is $s$, so there are at least $K$ white leaves
-  attached to a single vertex. Also, the graph has at most $I+1$ black
+  $w_1,\ldots,w_K$ is $s$, so there are at least $K$ black leaves
+  attached to a single vertex. Also, the graph has at most $I+1$ white
   vertices, namely $u_1,\ldots,u_I$ and $s$. We assumed $K\geq
-  |C|+2=I+2$, therefore $I+1<K$. Then White wins by
+  |C|+2=I+2$, therefore $I+1<K$. Then Black wins by
   Lemma~\ref{lem:claw}, no matter whose turn it is.
 
   Case 2. Suppose $C=\emptyset$ and $\Aa\neq\emptyset$. Then (b) is
   vacuously true. To prove (a), first note that the avoider-enforcer
   game is already finished and has been won by enforcer (since there
   is an avoider set, which is necessarily empty, and which avoider has
-  therefore claimed all members of). We must therefore show that White
+  therefore claimed all members of). We must therefore show that Black
   loses the game $\G{K,L}{(C,\Aa)}$, moving first. But since
   $C=\emptyset$, there are no vertices of types $u$ or $v$. Thus, the
-  entire graph is a complete bipartite graph with $K+1$ white vertices
-  $r,w_1,\ldots,w_k$ and $JL+1$ black vertices $s,\s{t_{j,k}}$, where
+  entire graph is a complete bipartite graph with $K+1$ black vertices
+  $r,w_1,\ldots,w_k$ and $JL+1$ white vertices $s,\s{t_{j,k}}$, where
   $J=|\Aa|\geq 1$. Since $K,L\geq 2$ by assumption, we know by
   Lemma~\ref{lem:complete} that the position is a first-player loss,
-  and so White loses.
+  and so Black loses.
 
   Case 3. Suppose $|C|>0$ and $|\Aa|>0$. To prove (a), assume $|C|$ is
-  even. By Lemma~\ref{lem:shenanigan-white}, White has no possible
+  even. By Lemma~\ref{lem:shenanigan-black}, Black has no possible
   winning moves in the Paintbucket game except at vertices of type
-  $u$. We claim that $u_i$ is a winning move for White in the
+  $u$. We claim that $u_i$ is a winning move for Black in the
   paintbucket game $\G{K,L}{(C,\Aa)}$ if and only if $c_i$ is a
   winning move for the avoider in the avoider-enforcer game $(C,\Aa)$.
   Indeed, this follows from the simulation lemma and the induction
   hypothesis. Namely, if the avoider's move at $c_i$ results in the
-  position $(C',\Aa')$, then White's move at $u_i$ results in a
+  position $(C',\Aa')$, then Black's move at $u_i$ results in a
   position that is isomorphic to $\G{K,L}{(C',\Aa')}$. The move at
-  $u_i$ is winning if and only if White has a second player winning
+  $u_i$ is winning if and only if Black has a second player winning
   strategy in $\G{K,L}{(C',\Aa')}$, which, by the induction hypothesis
   and the fact that $|C'|$ is odd, is the case if and only if the
   avoider has a second-player winning strategy in $(C',\Aa')$, which
