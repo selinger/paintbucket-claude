@@ -448,7 +448,7 @@ following: Given a connected bipartite graph and a player to move,
 determine which player has a winning strategy. For concreteness, we
 consider the problem size to be the number of vertices of the graph
 
-\begin{theorem}
+\begin{theorem}\label{thm:main}
   The decision problem for Paintbucket on bipartite graphs is
   PSPACE-complete.
 \end{theorem}
@@ -684,6 +684,33 @@ We are now ready to prove Claim~\ref{clm:main}.
   is the case if and only if the move at $c_i$ was winning.
   The proof of (b) is analogous but dual.  
 \end{proof}
+
+Now we can prove the main theorem.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+  It is easy to see that Paintbucket can be solved in polynomial
+  space. To show PSPACE-hardness, consider any instance $(C,\Aa)$ of
+  the avoider-enforcer game. We construct an instance of Paintbucket
+  as follows. Let $K=L=|C|+2$ and consider Paintbucket on the graph
+  $\G{K,L}{(C,\Aa)}$. Note that the size of this graph is polynomial
+  in the size fo the avoider-enforcer instance. Then by
+  Claim~\ref{clm:main}, any algorithm that can determine the winner of
+  the game $\G{K,L}{(C,\Aa)}$ can also determine the winner of
+  $(C,\Aa)$; it follows that the decision problem for Paintbucket is
+  at least as hard as the decision problem for the avoider-enforcer
+  game. Therefore, it is PSPACE-hard.
+
+  Todo: Why is $|C|$ even???
+\end{proof}
+
+% ======================================================================
+\section{Conclusion}
+
+We showed that the game of Paintbucket on graphs is
+PSPACE-complete. The obvious open question is whether the original
+version of Paintbucket, played on a square grid, is also
+PSPACE-complete. Our current method doesn't shed any light on this
+question, but it would be fun to figure it out in future work.
 
 % ======================================================================
 \bibliographystyle{abbrv}
