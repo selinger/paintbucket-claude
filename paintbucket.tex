@@ -514,9 +514,9 @@ We claim the following.
   \item If $|C|$ is even, White has a first-player winning strategy in
     the Paintbucket game $\G{K,L}{(C,\Aa)}$ if and only if the
     avoider has a first-player winning strategy in $(C,\Aa)$.
-  \item If $|C|$ is odd, Black has a first-player winning strategy in
+  \item If $|C|$ is odd, White has a second-player winning strategy in
     the Paintbucket game $\G{K,L}{(C,\Aa)}$ if and only if the
-    enforcer has a first-player winning strategy in $(C,\Aa)$.
+    avoider has a second-player winning strategy in $(C,\Aa)$.
   \end{enumerate}
 \end{claim}
 
@@ -531,7 +531,7 @@ next two lemmas. When a player deviates from intended play, we call it
 a \emph{shenanigan} by that player. In the following lemmas, we
 continue to assume that $K,L\geq |C|+2$.
 
-\begin{lemma}[Black shenanigans]
+\begin{lemma}[Black shenanigans]\label{lem:shenanigan-black}
   Suppose it is Black's turn in the Paintbucket game on the graph
   $\G{K,L}{(C,\Aa)}$. If Black's next move is not in a vertex of type
   $v$, Black loses.
@@ -554,7 +554,7 @@ continue to assume that $K,L\geq |C|+2$.
   Lemma~\ref{lem:claw}.
 \end{proof}
 
-\begin{lemma}[White shenanigans]
+\begin{lemma}[White shenanigans]label{lem:shenanigan-white}
   Suppose it is White's turn in the Paintbucket game on the graph
   $\G{K,L}{(C,\Aa)}$ and $|\Aa|>0$. If White next move is not in a
   vertex of type $u$, White loses.
@@ -578,7 +578,7 @@ continue to assume that $K,L\geq |C|+2$.
   Lemma~\ref{lem:claw}.
 \end{proof}
 
-\begin{lemma}[Simulation]
+\begin{lemma}[Simulation]\label{lem:simulation}
   Consider an instance $(C,\Aa)$ of the avoider-enforcer game and let
   $K,L$ be natural numbers. In the game of Paintbucket on the graph
   $\G{K,L}{(C,\Aa)}$, if White moves at $u_i$, the resulting graph is
@@ -631,7 +631,17 @@ We are now ready to prove Claim~\ref{clm:main}.
   assume that $K,L \geq |C|+2$. We prove properties (a) and (b) by
   simultaneously induction on $|C|$.
 
-  We consider three cases.
+  We consider three cases. See also Figure~\ref{fig:simulation}.
+
+% ......................................................................
+\begin{figure}
+\[
+\includegraphics[width=0.7\textwidth]{simulation}
+\]
+\caption{Schematic representation of the proof of Claim~\ref{clm:main}}
+\label{fig:schematic}
+\end{figure}
+% ......................................................................
 
   Case 1. Suppose $\Aa=\emptyset$. Since there are no avoider sets,
   the avoider wins the avoider-enforcer game no matter how the players
@@ -657,8 +667,22 @@ We are now ready to prove Claim~\ref{clm:main}.
   Lemma~\ref{lem:complete} that the position is a first-player loss,
   and so White loses.
 
-  Case 3. Suppose $|C|>0$ and $|\Aa|>0$. Then .... IH....Lemma...
-  
+  Case 3. Suppose $|C|>0$ and $|\Aa|>0$. To prove (a), assume $|C|$ is
+  even. By Lemma~\ref{lem:shenanigan-white}, White has no possible
+  winning moves in the Paintbucket game except at vertices of type
+  $u$. We claim that $u_i$ is a winning move for White in the
+  paintbucket game $\G{K,L}{(C,\Aa)}$ if and only if $c_i$ is a
+  winning move for the avoider in the avoider-enforcer game $(C,\Aa)$.
+  Indeed, this follows from the simulation lemma and the induction
+  hypothesis. Namely, if the avoider's move at $c_i$ results in the
+  position $(C',\Aa')$, then White's move at $u_i$ results in a
+  position that is isomorphic to $\G{K,L}{(C',\Aa')}$. The move at
+  $u_i$ is winning if and only if White has a second player winning
+  strategy in $\G{K,L}{(C',\Aa')}$, which, by the induction hypothesis
+  and the fact that $|C'|$ is odd, is the case if and only if the
+  avoider has a second-player winning strategy in $(C',\Aa')$, which
+  is the case if and only if the move at $c_i$ was winning.
+  The proof of (b) is analogous but dual.  
 \end{proof}
 
 % ======================================================================
