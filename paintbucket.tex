@@ -809,8 +809,44 @@ We are now ready to prove Claim~\ref{clm:main}.
 % ......................................................................
 \begin{figure}
   \[
-  \includegraphics[width=0.7\textwidth]{simulation}
-  \]
+  \begin{tikzpicture}[on grid, node distance=2cm and 4cm]
+    \node (aegame) {Avoider-enforcer game:};
+    \node (paintbucket) [right=of aegame] {Paintbucket:};
+    \node (ca) [blue,yshift=1cm,below=of aegame] {$(C,\Aa)$};
+    \node (gca) [blue,yshift=1cm,below=of paintbucket] {$\G{K}{(C,\Aa)}$};
+    \node (ca') [blue,below=of ca] {$(C',\Aa')$};
+    \node (gca') [blue,below=of gca] {$\G{K}{(C',\Aa')}$};
+    \node (ca'') [blue,below=of ca'] {$(C'',\Aa'')$};
+    \node (gca'') [blue,below=of gca'] {$\G{K}{(C'',\Aa'')}$};
+    \node [left=of ca] {$|C|$ is even:};
+    \node [left=of ca'] {$|C'|$ is odd:};
+    \node (c''iseven) [left=of ca''] {$|C''|$ is even:};
+    \node (blackloses) [red,xshift=-15mm,yshift=5mm,right=of gca'] {Black loses};
+    \node (whiteloses) [red,xshift=-15mm,yshift=5mm,right=of gca''] {White loses};
+    \node (avoiderloses) [blue,yshift=-8mm,xshift=-1cm,below=of ca''] {\begin{tabular}{c}Avoider\\loses\end{tabular}};
+    \node (avoiderwins) [blue,yshift=-8mm,xshift=1cm,below=of ca''] {\begin{tabular}{c}Avoider\\wins\end{tabular}};
+    \node (blackloses2) [blue,yshift=-8mm,xshift=-1cm,below=of gca''] {\begin{tabular}{c}Black\\loses\end{tabular}};
+    \node (blackwins2) [blue,yshift=-8mm,xshift=1cm,below=of gca''] {\begin{tabular}{c}Black\\wins\end{tabular}};
+    \node [below=of c''iseven,yshift=-8mm] {Base case:};
+    \node (cadot) [yshift=1cm,below=of ca'',circle] {};
+    \node (gcadot) [yshift=1cm,below=of gca'',circle] {};
+    \draw[->,blue] (ca) -- node [left] {\small\begin{tabular}{r}Avoider moves\\ at $c_i$\end{tabular}} (ca');
+    \draw[->,blue] (gca) -- node [left] {\small\begin{tabular}{r}Black moves\\ at $u_i$\end{tabular}} (gca');
+    \draw[->,red] (gca) -- node [right,xshift=-1mm] {\small\begin{tabular}{@{}l}Black moves\\ ~~~~~~elsewhere\end{tabular}} (blackloses);
+    \draw[->,blue] (ca') -- node [left] {\small\begin{tabular}{r}Enforcer moves\\ at $c'_i$\end{tabular}} (ca'');
+    \draw[->,blue] (gca') -- node [left] {\small\begin{tabular}{r}White moves\\ at $u'_i$\end{tabular}} (gca'');
+    \draw[->,red] (gca') -- node [right,xshift=-1mm] {\small\begin{tabular}{@{}l}White moves\\ ~~~~~~elsewhere\end{tabular}} (whiteloses);
+    \path (ca) -- node {$\sim$} (gca);
+    \path (ca') -- node {$\sim$} (gca');
+    \path (ca'') -- node {$\sim$} (gca'');
+    \path (ca'') -- node {$\vdots$} (cadot);
+    \path (gca'') -- node {$\vdots$} (gcadot);
+    \draw[->,blue] (cadot) -- node [left] {$\Aa=\emptyset$} (avoiderloses);
+    \draw[->,blue] (cadot) -- node [right] {\begin{tabular}{@{}l}$\Aa\neq\emptyset$,\\~~$C=\emptyset$\end{tabular}} (avoiderwins);
+    \draw[->,blue] (gcadot) -- node [left] {$\Aa=\emptyset$} (blackloses2);
+    \draw[->,blue] (gcadot) -- node [right] {\begin{tabular}{@{}l}$\Aa\neq\emptyset$,\\~~$C=\emptyset$\end{tabular}}(blackwins2);
+  \end{tikzpicture}
+  \]  
   \caption{Schematic representation of the proof of Claim~\ref{clm:main}}
   \label{fig:schematic}
 \end{figure}
