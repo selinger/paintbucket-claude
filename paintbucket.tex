@@ -341,20 +341,20 @@ exactly 6 cells {\cite{GO2023}}.
 \begin{remark}\label{rem:even}
   The decision problem for avoider-enforcer games remains
   PSPACE-complete even if we restrict the possible instances to those
-  where $|C|$ is even and the avoider moves first. Indeed, given a
-  position where the enforcer moves first, we can simply add one
-  additional cell $c$ to $C$ and to none of the avoider sets, and let
-  the avoider move first; it is easy to see that it is in the
-  avoider's interest to play their first move at $c$, after which the
-  game is equivalent to what we started with. We can therefore assume
-  without loss of generality that the avoider moves first. Now, consider
-  the case where $|C|$ is odd. We modify the game by adding one more
-  cell $c'$ and exactly one additional avoider set $\s{c'}$. Clearly,
-  the avoider loses if they ever play at $c'$, and it is also easy to
-  see that the enforcer prefers every other move to $c'$. Therefore,
-  we can assume without loss of generality that $c'$ will be the last
-  cell played; since it is the enforcer who plays last, this game is
-  equivalent to the one that we started with.
+  where the number of cells $|C|$ is even and the avoider moves
+  first. Indeed, given a position where the enforcer moves first, we
+  can simply add one additional cell $c$ to $C$ and to none of the
+  avoider sets, and let the avoider move first; it is easy to see that
+  it is in the avoider's interest to play their first move at $c$,
+  after which the game is equivalent to what we started with. We can
+  therefore assume without loss of generality that the avoider moves
+  first. Now, consider the case where $|C|$ is odd. We modify the game
+  by adding one more cell $c'$ and exactly one additional avoider set
+  $\s{c'}$. Clearly, the avoider loses if they ever play at $c'$, and
+  it is also easy to see that the enforcer prefers every other move to
+  $c'$. Therefore, we can assume without loss of generality that $c'$
+  will be the last cell played; since it is the enforcer who plays
+  last, this game is equivalent to the one that we started with.
 \end{remark}
 
 % ======================================================================
@@ -454,7 +454,7 @@ be useful to us later.
   $K_{m,n}$, i.e., the bipartite graph with $m$ black vertices, $n$
   white vertices, and all possible edges. Then:
   \begin{enumerate}\alphalabels
-  \item If $m,n>1$, the position is a second player win.
+  \item If $m,n>1$, the position is a second-player win.
   \item If $m>1$ and $n=1$, the position is winning for Black,
     no matter who goes first.
   \item If $m=1$ and $n>1$, the position is winning for White,
@@ -499,14 +499,15 @@ Paintbucket. Given a position $(C,\Aa)$ of the avoider-enforcer game
 and a natural number $K$, we will define a connected bipartite graph
 $\G{K}{(C,\Aa)}$ as follows.
 
-Let $C=\s{c_1,\ldots,c_I}$ and $\Aa=(A_j)_{j\in \s{1,\ldots,J}}$.
-From now on, unless otherwise specified, the indices $i$, $j$, and $k$
-will always range over the sets $\s{1,\ldots,I}$, $\s{1,\ldots,J}$,
-$\s{1,\ldots,K}$, respectively. The graph $\G{K}{(C,\Aa)}$ will have
-vertices $v_i$, $u_i$, $w_k$, $t_{j,k}$, $r$, and $s$. We assume all
-of these vertices to be distinct. We refer to these vertices as being
-of \emph{type} $v$, $u$, $w$, $t$, $r$, and $s$, respectively. We
-define $\G{K}{(C,\Aa)}=(V_b,V_w,E)$, where
+Let $I=|C|$ and enumerate the cells as $C=\s{c_1,\ldots,c_I}$. Also
+let $\Aa=(A_j)_{j\in \s{1,\ldots,J}}$.  From now on, unless otherwise
+specified, the indices $i$, $j$, and $k$ will always range over the
+sets $\s{1,\ldots,I}$, $\s{1,\ldots,J}$, $\s{1,\ldots,K}$,
+respectively. The graph $\G{K}{(C,\Aa)}$ will have vertices $v_i$,
+$u_i$, $w_k$, $t_{j,k}$, $r$, and $s$. We assume all of these vertices
+to be distinct. We refer to these vertices as being of \emph{type}
+$v$, $u$, $w$, $t$, $r$, and $s$, respectively. We define
+$\G{K}{(C,\Aa)}=(V_b,V_w,E)$, where
 \[
 \begin{array}{lll}
   V_b &=& \s{v_i} ~\cup~ \s{w_k} ~\cup~ \s{r}, \\
@@ -897,7 +898,7 @@ that of $(C,\Aa)$.
   hypothesis. Namely, if the avoider's move at $c_i$ results in the
   position $(C',\Aa')$, then Black's move at $u_i$ results in a
   position that is isomorphic to $\G{K}{(C',\Aa')}$. The move at
-  $u_i$ is winning if and only if Black has a second player winning
+  $u_i$ is winning if and only if Black has a second-player winning
   strategy in $\G{K}{(C',\Aa')}$, which, by the induction hypothesis
   and the fact that $|C'|$ is odd, is the case if and only if the
   avoider has a second-player winning strategy in $(C',\Aa')$, which
