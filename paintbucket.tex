@@ -292,7 +292,7 @@ a given position of Paintbucket on graphs is PSPACE-complete.
 \label{sec:ae-games}
 
 We will show the PSPACE-completeness of Paintbucket on graphs by
-reducing a known PSPACE-complete problem to it, namely the decision
+reduction from a known PSPACE-complete problem, namely the decision
 problem for \emph{avoider-enforcer games}, which we now define.
 
 \begin{definition}
@@ -910,9 +910,9 @@ We can now prove the main theorem, i.e., the PSPACE-completeness of
 Paintbucket on graphs.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-  It is easy to see that Paintbucket can be solved in polynomial
-  space. To show PSPACE-hardness, consider any position $(C,\Aa)$ of
-  the avoider-enforcer game. As noted in Remark~\ref{rem:even}, we can
+  It is easy to see that Paintbucket is in PSPACE. To show
+  PSPACE-hardness, consider any position $(C,\Aa)$ of the
+  avoider-enforcer game. As noted in Remark~\ref{rem:even}, we can
   assume without loss of generality that $|C|$ is even and that the
   player to move is the avoider. We construct a position of
   Paintbucket as follows. Let $K=|C|+2$ and consider Paintbucket on
