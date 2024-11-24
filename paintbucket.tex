@@ -388,8 +388,8 @@ Figure~\ref{fig:paintbucket-example}(c) shows the same game as
 Figure~\ref{fig:paintbucket-example}(a) and (b), played in this
 setting.
 
-% ======================================================================
-\section{Some lemmas}
+The following lemmas state a few properties of Paintbucket that will
+be useful to us later.
 
 \begin{lemma}\label{lem:claw}
   Consider Paintbucket played on a bipartite graph $G$ with a
@@ -471,17 +471,24 @@ setting.
 \end{proof}
 
 % ======================================================================
-\section{Proof of the main theorem}
+\section{Paintbucket is PSPACE-complete}
+
+% ----------------------------------------------------------------------
+\subsection{Statement of the main result}
 
 The decision problem for Paintbucket on bipartite graphs is the
 following: Given a connected bipartite graph and a player to move,
 determine which player has a winning strategy. For concreteness, we
-consider the problem size to be the number of vertices of the graph
+consider the problem size to be the number of vertices of the graph.
+We will prove the following theorem:
 
 \begin{theorem}\label{thm:main}
   The decision problem for Paintbucket on bipartite graphs is
   PSPACE-complete.
 \end{theorem}
+
+% ----------------------------------------------------------------------
+\subsection{Translation from avoider-enforcer game to Paintbucket}
 
 We prove the theorem by reducing the avoider-enforcer game to
 Paintbucket. Given an instance $(C,\Aa)$ of the avoider-enforcer game
@@ -678,31 +685,21 @@ vertices (including $s$).
 \end{figure}
 % ......................................................................
 
-We claim the following.
+% ----------------------------------------------------------------------
+\subsection{Intended play, shenanigans, and simulation}
 
-\begin{claim}\label{clm:main}
-  Consider an instance $(C,\Aa)$ of the avoider-enforcer game, and
-  assume that $K\geq |C|+2$.
-  \begin{enumerate}\alphalabels
-  \item If $|C|$ is even, Black has a first-player winning strategy in
-    the Paintbucket game $\G{K}{(C,\Aa)}$ if and only if the
-    avoider has a first-player winning strategy in $(C,\Aa)$.
-  \item If $|C|$ is odd, Black has a second-player winning strategy in
-    the Paintbucket game $\G{K}{(C,\Aa)}$ if and only if the
-    avoider has a second-player winning strategy in $(C,\Aa)$.
-  \end{enumerate}
-\end{claim}
-
-Before proving the claim, we consider the following notion of
-``intended play'' for the Paintbucket game. Note that there are $I$
-pairs of vertices $\s{u_i,v_i}$. The intended play is that the first
-$I$ moves of the game occur on these vertices, with each pair being
-played in exactly once. The players are not obliged to play in the
-intended way, but we will show that any player who deviates from the
-intended play will lose the game immediately. This is proved in the
-next two lemmas. When a player deviates from intended play, we call it
-a \emph{shenanigan} by that player. In the following lemmas, we
-continue to assume that $K\geq |C|+2$.
+Our eventual goal is to show that whoever wins the game $(C,\Aa)$ also
+wins the corresponding game $\G{K}{(C,\Aa)}$. To do so, we consider
+the following notion of ``intended play'' for the Paintbucket
+game. Note that there are $I$ pairs of vertices $\s{u_i,v_i}$. The
+intended play is that the first $I$ moves of the game occur on these
+vertices, with each pair being played in exactly once. The players are
+not obliged to play in the intended way, but we will show that any
+player who deviates from the intended play will lose the game
+immediately. This is proved in the next two lemmas. When a player
+deviates from intended play, we call it a \emph{shenanigan} by that
+player. In the following lemmas, we continue to assume that $K\geq
+|C|+2$.
 
 \begin{lemma}[White shenanigans]\label{lem:shenanigan-white}
   Suppose it is White's turn in the Paintbucket game on the graph
@@ -797,9 +794,27 @@ continue to assume that $K\geq |C|+2$.
   avoider sets containing $c$.
 \end{proof}
 
-We are now ready to prove Claim~\ref{clm:main}.
+% ----------------------------------------------------------------------
+\subsection{Proof of the main result}
 
-\begin{proof}[Proof of Claim~\ref{clm:main}]
+The PSPACE-completeness of Paintbucket is a consequence of the
+following proposition, which relates the winner of $\G{K}{(C,\Aa)}$ to
+that of $(C,\Aa)$.
+
+\begin{proposition}\label{pro:main}
+  Consider an instance $(C,\Aa)$ of the avoider-enforcer game, and
+  assume that $K\geq |C|+2$.
+  \begin{enumerate}\alphalabels
+  \item If $|C|$ is even, Black has a first-player winning strategy in
+    the Paintbucket game $\G{K}{(C,\Aa)}$ if and only if the
+    avoider has a first-player winning strategy in $(C,\Aa)$.
+  \item If $|C|$ is odd, Black has a second-player winning strategy in
+    the Paintbucket game $\G{K}{(C,\Aa)}$ if and only if the
+    avoider has a second-player winning strategy in $(C,\Aa)$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
   Let $(C,\Aa)$ be an instance of the avoider-enforcer game, and
   assume that $K \geq |C|+2$. We prove properties (a) and (b) by
   simultaneously induction on $|C|$.
@@ -830,12 +845,12 @@ We are now ready to prove Claim~\ref{clm:main}.
     \node [below=of c''iseven,yshift=-8mm] {Base case:};
     \node (cadot) [yshift=1cm,below=of ca'',circle] {};
     \node (gcadot) [yshift=1cm,below=of gca'',circle] {};
-    \draw[->,blue] (ca) -- node [left] {\small\begin{tabular}{r}Avoider moves\\ at $c_i$\end{tabular}} (ca');
-    \draw[->,blue] (gca) -- node [left] {\small\begin{tabular}{r}Black moves\\ at $u_i$\end{tabular}} (gca');
-    \draw[->,red] (gca) -- node [right,xshift=-1mm] {\small\begin{tabular}{@{}l}Black moves\\ ~~~~~~elsewhere\end{tabular}} (blackloses);
-    \draw[->,blue] (ca') -- node [left] {\small\begin{tabular}{r}Enforcer moves\\ at $c'_i$\end{tabular}} (ca'');
-    \draw[->,blue] (gca') -- node [left] {\small\begin{tabular}{r}White moves\\ at $u'_i$\end{tabular}} (gca'');
-    \draw[->,red] (gca') -- node [right,xshift=-1mm] {\small\begin{tabular}{@{}l}White moves\\ ~~~~~~elsewhere\end{tabular}} (whiteloses);
+    \draw[->,blue] (ca) -- node [left] {\small\sl\begin{tabular}{r}Avoider moves\\ at $c_i$\end{tabular}} (ca');
+    \draw[->,blue] (gca) -- node [left] {\small\sl\begin{tabular}{r}Black moves\\ at $u_i$\end{tabular}} (gca');
+    \draw[->,red] (gca) -- node [right,xshift=-1mm] {\small\sl\begin{tabular}{@{}l}Black moves\\ ~~~~~~elsewhere\end{tabular}} (blackloses);
+    \draw[->,blue] (ca') -- node [left] {\small\sl\begin{tabular}{r}Enforcer moves\\ at $c'_i$\end{tabular}} (ca'');
+    \draw[->,blue] (gca') -- node [left] {\small\sl\begin{tabular}{r}White moves\\ at $u'_i$\end{tabular}} (gca'');
+    \draw[->,red] (gca') -- node [right,xshift=-1mm] {\small\sl\begin{tabular}{@{}l}White moves\\ ~~~~~~elsewhere\end{tabular}} (whiteloses);
     \path (ca) -- node {$\sim$} (gca);
     \path (ca') -- node {$\sim$} (gca');
     \path (ca'') -- node {$\sim$} (gca'');
@@ -847,8 +862,8 @@ We are now ready to prove Claim~\ref{clm:main}.
     \draw[->,blue] (gcadot) -- node [right] {\begin{tabular}{@{}l}$\Aa\neq\emptyset$,\\~~$C=\emptyset$\end{tabular}}(blackwins2);
   \end{tikzpicture}
   \]  
-  \caption{Schematic representation of the proof of Claim~\ref{clm:main}}
-  \label{fig:schematic}
+  \caption{Schematic representation of the proof of Proposition~\ref{pro:main}}
+  \label{fig:simulation}
 \end{figure}
 % ......................................................................
 
@@ -894,7 +909,8 @@ We are now ready to prove Claim~\ref{clm:main}.
   The proof of (b) is analogous but dual.  
 \end{proof}
 
-Now we can prove the main theorem.
+With this, we are ready to prove the main theorem, i.e., the
+PSPACE-completeness of Paintbucket on graphs.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
   It is easy to see that Paintbucket can be solved in polynomial
@@ -905,7 +921,7 @@ Now we can prove the main theorem.
   construct an instance of Paintbucket as follows. Let $K=|C|+2$ and
   consider Paintbucket on the graph $\G{K}{(C,\Aa)}$. Note that the
   size of this graph is polynomial in the size fo the avoider-enforcer
-  instance. Then by Claim~\ref{clm:main}, any algorithm that can
+  instance. Then by Proposition~\ref{pro:main}, any algorithm that can
   determine the winner of the game $\G{K}{(C,\Aa)}$ can also determine
   the winner of $(C,\Aa)$; it follows that the decision problem for
   Paintbucket is at least as hard as the decision problem for the
