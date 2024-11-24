@@ -2,7 +2,7 @@
 
 \input{paintbucket.sty}
 
-\title{Paintbucket on graphs is PSPACE-compete}
+\title{Paintbucket on graphs is PSPACE-complete}
 
 \author{Ethan J. Saunders and Peter Selinger\\
   Dalhousie University}
@@ -15,26 +15,27 @@
 
 \begin{abstract}
   The game of Paintbucket was recently introduced by Amundsen and
-  Erickson. It is played on a rectangular grid of white and black
+  Erickson. It is played on a rectangular grid of black and white
   pixels. The players alternately fill in one of their opponent's
   connected components with their own color, until the entire board is
-  just a single color. The last player wins. It is not currently known
-  whether there is a simple winning strategy for Paintbucket. In this
-  paper, we consider a natural generalization of Paintbucket that is
-  played on an arbitrary simple graph, and we show that the problem of
-  determining the winner in a given position of this generalized game
-  is PSPACE-complete.
+  just a single color. The player who makes the last move wins. It is
+  not currently known whether there is a simple winning strategy for
+  Paintbucket. In this paper, we consider a natural generalization of
+  Paintbucket that is played on an arbitrary simple graph, and we show
+  that the problem of determining the winner in a given position of
+  this generalized game is PSPACE-complete.
 \end{abstract}
 
 % ----------------------------------------------------------------------
 \section{Introduction}
 
 The game of Paintbucket was recently introduced by Amundsen and
-Erickson {\cite{AE2022}}. It is played on a rectangular grid of white
-and black pixels. The players alternately fill in one of their
+Erickson {\cite{AE2022}}. It is played on a rectangular grid of black
+and white pixels. The players alternately fill in one of their
 opponent's connected components with their own color, until the entire
-board is just a single color. The player who makes the final move
-wins. An example of a game of Paintbucket is shown in
+board is just a single color. Here, two pixels are considered to be
+connected if they share a common edge. The player who makes the final
+move wins. An example game of Paintbucket is shown in
 Figure~\ref{fig:paintbucket-example}(a). It is not currently known
 whether there is a simple winning strategy for Paintbucket.
 
@@ -42,19 +43,18 @@ whether there is a simple winning strategy for Paintbucket.
 In this paper, we consider a natural generalization of Paintbucket
 that is played on an arbitrary simple graph. Consider a simple
 undirected graph $G$, given by a set $V$ of vertices and a set $E$ of
-edges, where every edge is a set of exactly two vertices.  We
-initially assign a color, white or black, to every vertex. Two white
-vertices are connected if there is a path (of length zero or greater)
-between them that only passes through white vertices. A \emph{white
-  group} is a non-empty connected component of white vertices, i.e., a
-maximal connected set of white vertices. Black groups are defined
-analogously. A move by a player consists of picking one of the
-opponent's groups and flipping the colors of all the vertices in it.
-The winner is again the player who makes the last move.  Note that
-Paintbucket played on a square grid graph, as in
-Figure~\ref{fig:paintbucket-example}(b), is exactly the same thing as
-the original version of Paintbucket played on a rectangular grid of
-pixels, as in Figure~\ref{fig:paintbucket-example}(a).
+two-element subsets of $V$ called edges. We initially assign a color,
+black or white, to every vertex. Two black vertices are connected if
+there is a path (of length zero or greater) between them that only
+passes through black vertices. A \emph{black group} is a non-empty
+connected component of black vertices, i.e., a maximal connected set
+of black vertices. White groups are defined analogously. A move by a
+player consists of picking one of the opponent's groups and flipping
+the colors of all of its vertices.  The winner is again the player who
+makes the last move.  Note that Paintbucket played on a square grid
+graph, as in Figure~\ref{fig:paintbucket-example}(b), is exactly the
+same thing as the original version of Paintbucket played on a
+rectangular grid of pixels.
 
 % ......................................................................
 \begin{figure}
@@ -278,8 +278,8 @@ pixels, as in Figure~\ref{fig:paintbucket-example}(a).
   \end{tikzpicture}
   \]
   \caption{(a) An example game of Paintbucket played by the authors. White
-    make the last move and therefore wins. (b) The same game, played
-    on a graph. (c) The same game, played on bipartite graphs.}
+    makes the last move and therefore wins. (b) The same game, played
+    on a graph. (c) The same game, played on a bipartite graph.}
   \label{fig:paintbucket-example}
 \end{figure}
 % ......................................................................
@@ -291,34 +291,33 @@ a given position of Paintbucket on graphs is PSPACE-complete.
 \section{Avoider-enforcer games}
 \label{sec:ae-games}
 
-To show the PSPACE-completeness of Paintbucket on graphs, we will
-reduce a known PSPACE-complete problem to it. The problem that we will
-use for this purpose is the decision problem for
-\emph{avoider-enforcer games}, which we now define.
+We will show the PSPACE-completeness of Paintbucket on graphs by
+reducing a known PSPACE-complete problem to it, namely the decision
+problem for \emph{avoider-enforcer games}, which we now define.
 
 \begin{definition}
-  An instance of the avoid-enforcer game is given by a pair $(C,\Aa)$,
-  where $C$ is a finite set of \emph{cells} and $\Aa=(A_j)_{j\in J}$
-  is a family of subsets of $C$, which we call the \emph{avoider
-    sets}. The players, who are called the \emph{avoider} and the
-  \emph{enforcer}, alternate taking turns. On each turn, a player
-  claims one cell, which afterwards cannot be claimed again (we can
-  think of the players as ``coloring'' the cells). The game finishes
-  when all cells are colored, and the avoider loses if and only if
-  they have colored all the elements of some avoider set.
+  The avoider-enforcer game is played on a pair $(C,\Aa)$, where $C$
+  is a finite set of \emph{cells} and $\Aa=(A_j)_{j\in J}$ is a family
+  of subsets of $C$, which we call the \emph{avoider sets}. The
+  players, who are called the \emph{avoider} and the \emph{enforcer},
+  take turns. On each turn, a player claims one cell, which afterwards
+  cannot be claimed again (we can think of the players as ``coloring''
+  the cells). The game finishes when all cells are colored, and the
+  avoider loses if and only if they have colored all the elements of
+  some avoider set.
 \end{definition}
 
 \begin{remark}\label{rem:alternate}
   The following is an equivalent description of the avoider-enforcer
-  game. Given a position $(C,\Aa)$, a move by avoider consists of
+  game. Given a position $(C,\Aa)$, a move by the avoider consists of
   choosing some $c\in C$, and then the new position is $(C',\Aa')$,
   where
   \[
   C' = C \setminus \s{c}
   \quad\mbox{and}\quad
-  \Aa' = (A_j\setminus\s{c})_{j\in J}
+  \Aa' = (A_j\setminus\s{c})_{j\in J}.
   \]
-  A move by enforcer in position $(C,\Aa)$ consists of choosing some
+  A move by the enforcer in position $(C,\Aa)$ consists of choosing some
   $c\in C$, and then the new position is $(C'',\Aa'')$, where
   \[
   C'' = C \setminus \s{c}
@@ -334,24 +333,24 @@ use for this purpose is the decision problem for
 \end{remark}
 
 The decision problem for avoider-enforcer games is the following:
-given an instance $(C,\Aa)$ and a player to move, decide which player
-has a winning strategy. This problem is known to be PSPACE-complete,
-even in the case where each avoider set consists of exactly 6 cells
-{\cite{GO2023}}.
+given a position $(C,\Aa)$ and a player to move, decide whether the
+avoider has a winning strategy. This problem is known to be
+PSPACE-complete, even in the case where each avoider set consists of
+exactly 6 cells {\cite{GO2023}}.
 
-\begin{remark}
+\begin{remark}\label{rem:even}
   The decision problem for avoider-enforcer games remains
   PSPACE-complete even if we restrict the possible instances to those
   where $|C|$ is even and the avoider moves first. Indeed, given a
-  position where enforcer moves first, we can simply add one
+  position where the enforcer moves first, we can simply add one
   additional cell $c$ to $C$ and to none of the avoider sets, and let
   the avoider move first; it is easy to see that it is in the
   avoider's interest to play their first move at $c$, after which the
   game is equivalent to what we started with. We can therefore assume
-  without loss of generality that avoider moves first. Now, consider
+  without loss of generality that the avoider moves first. Now, consider
   the case where $|C|$ is odd. We modify the game by adding one more
   cell $c'$ and exactly one additional avoider set $\s{c'}$. Clearly,
-  the avoider loses if they ever play at $c'$; and it is also easy to
+  the avoider loses if they ever play at $c'$, and it is also easy to
   see that the enforcer prefers every other move to $c'$. Therefore,
   we can assume without loss of generality that $c'$ will be the last
   cell played; since it is the enforcer who plays last, this game is
@@ -368,27 +367,29 @@ a color is contracted to a single vertex.
 The game is played on a connected bipartite graph $(V_b, V_w, E)$,
 where $V_b$ and $V_w$ are finite sets of vertices that we call
 \emph{black} and \emph{white} vertices, respectively, and $E\seq
-V_b\times V_w$ is a set of edges, each of which connects a white
-vertex to a black one.
+V_b\times V_w$ is a set of edges, each of which connects a black
+vertex to a white one.
 
-A move by White consists of choosing one black vertex $v$, coloring it
-white, and then immediately merging it with all of its (necessarily
-white) neighbors. More precisely, by ``merging'', we mean that all of
+A move by Black consists of choosing one white vertex $v$, coloring it
+black, and then immediately merging it with all of its (necessarily
+black) neighbors. More precisely, by ``merging'', we mean that all of
 the neighbors $w_1,\ldots,w_k$ of $v$ are deleted from the graph, and
-new edges are added between $v$ and all the (necessarily black)
+new edges are added between $v$ and all the (necessarily white)
 neighbors of $w_1,\ldots,w_k$. The resulting graph is again bipartite
-and connected. A move by Black is defined dually. The game ends when
-the graph consists of a single vertex. White wins if and only if the
-final vertex is white.  Equivalently, the winner is the player who
+and connected. A move by White is defined dually. The game ends when
+the graph consists of a single vertex. Black wins if and only if the
+final vertex is black.  Equivalently, the winner is the player who
 made the last move.
 
-It is easy to see that this new description of Paintbucket on
-bipartite graphs is equivalent to Paintbucket on graphs. For example,
-Figure~\ref{fig:paintbucket-example}(c) shows the same game as
-Figure~\ref{fig:paintbucket-example}(a) and (b), played in this
-setting.
+It is easy to see that this description of Paintbucket using bipartite
+graphs is equivalent to the game of Paintbucket on graphs described in
+the introduction. For example, Figure~\ref{fig:paintbucket-example}(c)
+shows the same game as Figure~\ref{fig:paintbucket-example}(a) and
+(b), played in this setting. From now on, when we refer to
+Paintbucket, we mean Paintbucket on bipartite graphs, unless otherwise
+stated.
 
-The following lemmas state a few properties of Paintbucket that will
+The following lemmas state some properties of Paintbucket that will
 be useful to us later.
 
 \begin{lemma}\label{lem:claw}
@@ -429,19 +430,34 @@ be useful to us later.
   Black's strategy is to play anywhere except $v$, unless $v$ is the
   only remaining white vertex. Therefore, each time Black plays, $m$
   decreases by exactly $1$. Each time White plays, $k$ decreases by at
-  most $1$. Therefore, when $m=1$ and it's Black's turn, there is
+  most $1$. Therefore, when $m=1$ and it is Black's turn, there is
   still at least one black leaf and Black wins by playing $v$.
+\end{proof}
+
+\begin{lemma}\label{lem:neighbors}
+  In Paintbucket on a bipartite graph, if $n$ vertices have the same
+  set of neighbors and a player plays in one of the $n$ vertices, the
+  remaining ones become leaves that share the same neighbor.
+\end{lemma}
+
+\begin{proof}
+  Suppose that $v_1,\ldots,v_n$ are black vertices that have the same
+  neighbors $u_1,\ldots,u_k$, and suppose White plays at $v_1$. Then
+  $v_1$ and $u_1,\ldots,u_k$ are all contracted into a single vertex
+  $u$, which becomes the unique neighbor of each of $v_2,\ldots,v_n$
+  in the resulting graph. So they all become leaves sharing the same
+  neighbor $u$.
 \end{proof}
 
 \begin{lemma}\label{lem:complete}
   Consider Paintbucket played on the complete bipartite graph
-  $K_{m,n}$, i.e., the bipartite graph with $m$ white vertices, $n$
-  black vertices, and all possible edges. Then:
+  $K_{m,n}$, i.e., the bipartite graph with $m$ black vertices, $n$
+  white vertices, and all possible edges. Then:
   \begin{enumerate}\alphalabels
   \item If $m,n>1$, the position is a second player win.
-  \item If $m=1$ and $n>1$, the position is winning for Black,
+  \item If $m>1$ and $n=1$, the position is winning for Black,
     no matter who goes first.
-  \item If $m>1$ and $n=1$, the position is winning for White,
+  \item If $m=1$ and $n>1$, the position is winning for White,
     no matter who goes first.
   \item If $m=n=1$, the position is a first-player win.
   \end{enumerate}
@@ -449,25 +465,10 @@ be useful to us later.
 
 \begin{proof}
   (d) is obvious, and (b) and (c) follow by Lemma~\ref{lem:claw} and
-  its dual. To prove (a), note that if White plays first, White
-  collapses all white vertices and leaves at least one black vertex
-  remaining. Black wins by playing at the only remaining white vertex.
-  If Black plays first, the situation is dual.
-\end{proof}
-
-\begin{lemma}\label{lem:neighbors}
-  In Paintbucket on a bipartite graph, if $n$ vertices have the same
-  neighbors and a player plays in one of them, the remaining ones
-  become leaves that share the same neighbor.
-\end{lemma}
-
-\begin{proof}
-  Suppose that $v_1,\ldots,v_n$ are white vertices that have the same
-  neighbors $u_1,\ldots,u_k$, and suppose Black plays at $v_1$. Then
-  $v_1$ and $u_1,\ldots,u_k$ are all contracted into a single vertex
-  $u$, which becomes the unique neighbor of each of $v_2,\ldots,v_n$
-  in the resulting graph. So they all become leaves sharing the same
-  neighbor $u$.
+  its dual. To prove (a), note that if Black plays first, Black
+  collapses all black vertices and leaves $n-1$ white vertices
+  remaining. White wins by playing at the only remaining black vertex.
+  If White plays first, the situation is dual.
 \end{proof}
 
 % ======================================================================
@@ -478,9 +479,12 @@ be useful to us later.
 
 The decision problem for Paintbucket on bipartite graphs is the
 following: Given a connected bipartite graph and a player to move,
-determine which player has a winning strategy. For concreteness, we
-consider the problem size to be the number of vertices of the graph.
-We will prove the following theorem:
+determine whether Black has a winning strategy. For concreteness, we
+consider the problem size to be the number $n$ of vertices of the
+graph. Note that it would be equally valid to use the number of edges,
+because the number of edges in a connected graph is between $n-1$ and
+$n^2$, which is polynomial in $n$. We will prove the following
+theorem:
 
 \begin{theorem}\label{thm:main}
   The decision problem for Paintbucket on bipartite graphs is
@@ -488,47 +492,46 @@ We will prove the following theorem:
 \end{theorem}
 
 % ----------------------------------------------------------------------
-\subsection{Translation from avoider-enforcer game to Paintbucket}
+\subsection{Translation from avoider-enforcer games to Paintbucket}
 
 We prove the theorem by reducing the avoider-enforcer game to
-Paintbucket. Given an instance $(C,\Aa)$ of the avoider-enforcer game
-and a natural numbers $K$, we will define a connected bipartite graph
+Paintbucket. Given a position $(C,\Aa)$ of the avoider-enforcer game
+and a natural number $K$, we will define a connected bipartite graph
 $\G{K}{(C,\Aa)}$ as follows.
 
 Let $C=\s{c_1,\ldots,c_I}$ and $\Aa=(A_j)_{j\in \s{1,\ldots,J}}$.
 From now on, unless otherwise specified, the indices $i$, $j$, and $k$
 will always range over the sets $\s{1,\ldots,I}$, $\s{1,\ldots,J}$,
 $\s{1,\ldots,K}$, respectively. The graph $\G{K}{(C,\Aa)}$ will have
-vertices $u_i$, $v_i$, $w_k$, $t_{j,k}$, $s$, and $r$. We assume all
+vertices $v_i$, $u_i$, $w_k$, $t_{j,k}$, $r$, and $s$. We assume all
 of these vertices to be distinct. We refer to these vertices as being
-of \emph{type} $u$, $v$, $w$, $t$, $s$, and $r$, respectively. We
+of \emph{type} $v$, $u$, $w$, $t$, $r$, and $s$, respectively. We
 define $\G{K}{(C,\Aa)}=(V_b,V_w,E)$, where
 \[
 \begin{array}{lll}
   V_b &=& \s{v_i} ~\cup~ \s{w_k} ~\cup~ \s{r}, \\
   V_w &=& \s{u_i} ~\cup~ \s{t_{j,k}} ~\cup~ \s{s}, \\
-  E &=& \s{(u_i,v_i)} \\
-  && {}\cup \s{(u_i,r)} \\
-  && {}\cup \s{(w_k,t_{j,k})} \\
-  && {}\cup \s{(w_k,s)} \\
-  && {}\cup \s{(r,t_{j,k})} \\
-  && {}\cup \s{(r,s)} \\
-  && {}\cup \s{(t_{j,k},v_i) \mid c_i\in A_j} \\
-  && {}\cup \s{(s,v_i)}.\\
+  E &=& \s{(r,u_i)} \\
+  && {}\cup \s{(v_i,u_i)} \\
+  && {}\cup \s{(v_i,s)}\\
+  && {}\cup \s{(t_{j,k},r)} \\
+  && {}\cup \s{(s,r)} \\
+  && {}\cup \s{(t_{j,k},w_k)} \\
+  && {}\cup \s{(s,w_k)} \\
+  && {}\cup \s{(v_i,t_{j,k}) \mid c_i\in A_j}. \\
 \end{array}
 \]
 The graph is shown schematically in Figure~\ref{fig:graph}. In words,
 it can be described as follows: for each cell $c_i$ of the
-avoider-enforcer game, we have a pair of a white vertex $u_i$ and a
-black vertex $v_i$, connected to each other by an edge. We also have a
+avoider-enforcer game, we have a pair of a black vertex $v_i$ and a
+white vertex $u_i$, connected to each other by an edge. We also have a
 cluster of $K$ black vertices $w_1,\ldots,w_K$. For each avoider set
-$A_j$, we have a cluster of $L$ white vertices
-$t_{j,1}\ldots,t_{j,L}$, which are connected to those $v_i$ such that
-$c_i\in A_j$. All of the vertices $w_k$ and $t_{j,k}$ form a
-complete bipartite graph. Finally, there is a \emph{universal} white
-vertex $s$ which is connected to all black vertices, and a
-\emph{universal} black vertex $r$ which is connected to all white
-vertices (including $s$).
+$A_j$, we have a cluster of $K$ white vertices
+$t_{j,1}\ldots,t_{j,K}$, which are connected to those $v_i$ such that
+$c_i\in A_j$. All of the vertices $w_k$ and $t_{j,k}$ form a complete
+bipartite graph. Finally, there is a \emph{universal} black vertex $r$
+which is connected to all white vertices, and a \emph{universal} white
+vertex $s$ which is connected to all black vertices (including $r$).
 
 % ......................................................................
 \begin{figure}
@@ -698,22 +701,21 @@ not obliged to play in the intended way, but we will show that any
 player who deviates from the intended play will lose the game
 immediately. This is proved in the next two lemmas. When a player
 deviates from intended play, we call it a \emph{shenanigan} by that
-player. In the following lemmas, we continue to assume that $K\geq
-|C|+2$.
+player.
 
 \begin{lemma}[White shenanigans]\label{lem:shenanigan-white}
-  Suppose it is White's turn in the Paintbucket game on the graph
-  $\G{K}{(C,\Aa)}$. If White's next move is not in a vertex of type
-  $v$, White loses.
+  Assume $K\geq|C|+2$, and suppose it is White's turn in the
+  Paintbucket game on the graph $\G{K}{(C,\Aa)}$. If White's next move
+  is not at a vertex of type $v$, White loses.
 \end{lemma}
 
 \begin{proof}
-  There are two cases. If White's move is in the universal vertex $r$,
-  then all white vertices will be contracted into a single vertex,
-  while at least $w_1,\ldots,w_K$ remain as black vertices. Then Black
-  wins on the next move by playing the remaining white vertex.  This
-  leaves the case where White's move is in a vertex of type $w$, say
-  in $w_k$. Since all of the vertices of types $t$ and $s$ are
+  There are two cases. Case 1: White's move is at the universal vertex
+  $r$, then all white vertices will be contracted into a single
+  vertex, while at least $w_1,\ldots,w_K$ remain as black
+  vertices. Then Black wins on the next move by playing the remaining
+  white vertex. Case 2: White's move is at a vertex of type $w$, say
+  at $w_k$. Since all of the vertices of types $t$ and $s$ are
   neighbors of $w_k$, they all get contracted into a single white
   vertex, which we may still call $s$. This turns all of the $w_{k'}$
   where $k'\neq k$ into leaves by Lemma~\ref{lem:neighbors}. Hence,
@@ -725,32 +727,33 @@ player. In the following lemmas, we continue to assume that $K\geq
 \end{proof}
 
 \begin{lemma}[Black shenanigans]\label{lem:shenanigan-black}
-  Suppose it is Black's turn in the Paintbucket game on the graph
-  $\G{K}{(C,\Aa)}$ and $|\Aa|>0$. If Black next move is not in a
-  vertex of type $u$, Black loses.
+  Assume $K\geq|C|+2$ and $\Aa\neq\emptyset$.  Suppose it is Black's
+  turn in the Paintbucket game on the graph $\G{K}{(C,\Aa)}$. If Black's
+  next move is not at a vertex of type $u$, Black loses.
 \end{lemma}
 
 \begin{proof}
-  There are two cases. If Black's move is in the universal vertex $s$,
-  then all black vertices will be contracted into a single vertex,
-  while at least $L$ white vertices remain, namely
-  $t_{j,1},\ldots,t_{j,L}$, where $A_j\in\Aa$. Then White wins on the
-  next move by playing in the remaining black vertex.  This leaves the
-  case where Black's move is in a vertex of type $t$, say in
-  $t_{j,k}$. Since all of $w_1,\dots,w_L$ and $r$ are neighbors of
-  $t_{j,k}$, they will all be contracted into a single vertex,
-  which we may still call $r$. Since before Black's move,
-  $t_{j,1},\ldots,t_{j,L}$ all had the same neighbors, the remaining
-  $L-1$ of them turn into leaves which share $r$ as a common neighbor.
-  Moreover, the resulting graph has at most $I+1$ black vertices
-  remaining, namely $v_1,\ldots,v_I$ and $r$. By assumption, $L\geq
-  |C|+2$, so $I+1\leq L-1$. Therefore, White wins by the dual of
-  Lemma~\ref{lem:claw}.
+  By assumption, $\Aa$ is non-empty, so let $j$ be an index of some
+  avoider set $A_j\in\Aa$.  There are two cases. Case 1: Black's move
+  is at the universal vertex $s$, then all black vertices will be
+  contracted into a single vertex, while at least $K$ white vertices
+  remain, namely $t_{j,1},\ldots,t_{j,K}$. Then White wins on the next
+  move by playing at the remaining black vertex.  This leaves the case
+  where Black's move is at a vertex of type $t$, say at
+  $t_{j,k}$. Since all of $w_1,\dots,w_K$ and $r$ are neighbors of
+  $t_{j,k}$, they will all be contracted into a single vertex, which
+  we may still call $r$. Because $t_{j,1},\ldots,t_{j,K}$ all had the
+  same neighbors before Black's move, by Lemma~\ref{lem:neighbors},
+  the remaining $K-1$ of them turn into leaves which share $r$ as a
+  common neighbor.  Moreover, the resulting graph has at most $I+1$
+  black vertices remaining, namely $v_1,\ldots,v_I$ and $r$. By
+  assumption, $K\geq |C|+2$, so $I+1\leq K-1$. Therefore, White wins
+  by the dual of Lemma~\ref{lem:claw}.
 \end{proof}
 
 \begin{lemma}[Simulation]\label{lem:simulation}
-  Consider an instance $(C,\Aa)$ of the avoider-enforcer game and let
-  $K$ be natural numbers. In the game of Paintbucket on the graph
+  Consider a position $(C,\Aa)$ of the avoider-enforcer game and let
+  $K$ be a natural number. In the game of Paintbucket on the graph
   $\G{K}{(C,\Aa)}$, if Black moves at $u_i$, the resulting graph is
   isomorphic to $\G{K}{(C',\Aa')}$, where
   \[
@@ -766,7 +769,7 @@ player. In the following lemmas, we continue to assume that $K\geq
   \Aa'' = (A_j)_{j\in J,\,c\not\in A_j}.
   \]
   In other words, following Remark~\ref{rem:alternate}, these moves of
-  Black and White exactly mirror the corresponding move at $c_i$ in
+  Black and White exactly mirror the corresponding moves at $c_i$ in
   $(C,\Aa)$ by the avoider and enforcer, respectively.
 \end{lemma}
 
@@ -790,8 +793,8 @@ player. In the following lemmas, we continue to assume that $K\geq
   no new neighbors. Thus, White's move is equivalent to simply
   deleting $v_i$, $u_i$, and all the clusters $\s{t_{j,k}}$
   corresponding to avoider sets $A_j$ that contain $c_i$. This is
-  exactly equivalent to moving the cell $c$ from $C$ and removing all
-  avoider sets containing $c$.
+  exactly equivalent to removing the cell $c$ from $C$ and removing all
+  avoider sets containing $c$ from $\Aa$.
 \end{proof}
 
 % ----------------------------------------------------------------------
@@ -802,7 +805,7 @@ following proposition, which relates the winner of $\G{K}{(C,\Aa)}$ to
 that of $(C,\Aa)$.
 
 \begin{proposition}\label{pro:main}
-  Consider an instance $(C,\Aa)$ of the avoider-enforcer game, and
+  Consider a position $(C,\Aa)$ of the avoider-enforcer game, and
   assume that $K\geq |C|+2$.
   \begin{enumerate}\alphalabels
   \item If $|C|$ is even, Black has a first-player winning strategy in
@@ -815,10 +818,7 @@ that of $(C,\Aa)$.
 \end{proposition}
 
 \begin{proof}
-  Let $(C,\Aa)$ be an instance of the avoider-enforcer game, and
-  assume that $K \geq |C|+2$. We prove properties (a) and (b) by
-  simultaneously induction on $|C|$.
-
+  We prove properties (a) and (b) by simultaneous induction on $|C|$.
   We consider three cases. See also Figure~\ref{fig:simulation}.
 
 % ......................................................................
@@ -867,31 +867,27 @@ that of $(C,\Aa)$.
 \end{figure}
 % ......................................................................
 
-  Case 1. Suppose $\Aa=\emptyset$. Since there are no avoider sets,
+  Case 1. $\Aa=\emptyset$. Since there are no avoider sets,
   the avoider wins the avoider-enforcer game no matter how the players
   play. We must show that Black has a winning strategy in the
   Paintbucket game on $\G{K}{(C,\Aa)}$. Since $\Aa=\emptyset$, there
-  are no vertices of type $t$. Therefore, the only neighbor of
-  $w_1,\ldots,w_K$ is $s$, so there are at least $K$ black leaves
+  are no vertices of type $t$. Therefore, $w_1,\ldots,w_K$ have $s$ as
+  their only neighbor, so there are at least $K$ black leaves
   attached to a single vertex. Also, the graph has at most $I+1$ white
   vertices, namely $u_1,\ldots,u_I$ and $s$. We assumed $K\geq
   |C|+2=I+2$, therefore $I+1<K$. Then Black wins by
   Lemma~\ref{lem:claw}, no matter whose turn it is.
 
-  Case 2. Suppose $C=\emptyset$ and $\Aa\neq\emptyset$. Then (b) is
-  vacuously true. To prove (a), first note that the avoider-enforcer
-  game is already finished and has been won by enforcer (since there
-  is an avoider set, which is necessarily empty, and which avoider has
-  therefore claimed all members of). We must therefore show that Black
-  loses the game $\G{K}{(C,\Aa)}$, moving first. But since
-  $C=\emptyset$, there are no vertices of types $u$ or $v$. Thus, the
-  entire graph is a complete bipartite graph with $K+1$ black vertices
-  $r,w_1,\ldots,w_k$ and $JL+1$ white vertices $s,\s{t_{j,k}}$, where
-  $J=|\Aa|\geq 1$. Since $K\geq 2$ by assumption, we know by
-  Lemma~\ref{lem:complete} that the position is a first-player loss,
-  and so Black loses.
+  Case 2. $\Aa\neq\emptyset$ and $C=\emptyset$. Then (b) is vacuously
+  true. To prove (a), first note that the avoider-enforcer game is
+  already finished and has been won by the enforcer (since there is an
+  avoider set, which is necessarily empty, and of which the avoider
+  has therefore claimed all members). So we must show that Black loses
+  the game $\G{K}{(C,\Aa)}$, moving first. But since $C=\emptyset$,
+  there are no vertices of types $u$. Black loses by
+  Lemma~\ref{lem:shenanigan-black}.
 
-  Case 3. Suppose $|C|>0$ and $|\Aa|>0$. To prove (a), assume $|C|$ is
+  Case 3. $|C|>0$ and $|\Aa|>0$. To prove (a), assume $|C|$ is
   even. By Lemma~\ref{lem:shenanigan-black}, Black has no possible
   winning moves in the Paintbucket game except at vertices of type
   $u$. We claim that $u_i$ is a winning move for Black in the
@@ -909,23 +905,23 @@ that of $(C,\Aa)$.
   The proof of (b) is analogous but dual.  
 \end{proof}
 
-With this, we are ready to prove the main theorem, i.e., the
-PSPACE-completeness of Paintbucket on graphs.
+We can now prove the main theorem, i.e., the PSPACE-completeness of
+Paintbucket on graphs.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
   It is easy to see that Paintbucket can be solved in polynomial
-  space. To show PSPACE-hardness, consider any instance $(C,\Aa)$ of
-  the avoider-enforcer game and a player to move. As noted in
-  Remark~\ref{rem:blah}, we can assume without loss of generality that
-  $|C|$ is even and that the player to move is the avoider. We
-  construct an instance of Paintbucket as follows. Let $K=|C|+2$ and
-  consider Paintbucket on the graph $\G{K}{(C,\Aa)}$. Note that the
-  size of this graph is polynomial in the size of the avoider-enforcer
-  instance. Then by Proposition~\ref{pro:main}, any algorithm that can
-  determine the winner of the game $\G{K}{(C,\Aa)}$ can also determine
-  the winner of $(C,\Aa)$; it follows that the decision problem for
-  Paintbucket is at least as hard as the decision problem for the
-  avoider-enforcer game. Therefore, it is PSPACE-hard.
+  space. To show PSPACE-hardness, consider any position $(C,\Aa)$ of
+  the avoider-enforcer game. As noted in Remark~\ref{rem:even}, we can
+  assume without loss of generality that $|C|$ is even and that the
+  player to move is the avoider. We construct a position of
+  Paintbucket as follows. Let $K=|C|+2$ and consider Paintbucket on
+  the graph $\G{K}{(C,\Aa)}$. Note that the size of this graph is
+  polynomial in the size of the avoider-enforcer instance. Then by
+  Proposition~\ref{pro:main}, any algorithm that can determine the
+  winner of the game $\G{K}{(C,\Aa)}$ can also determine the winner of
+  $(C,\Aa)$; it follows that the decision problem for Paintbucket is
+  at least as hard as the decision problem for the avoider-enforcer
+  game. Therefore, it is PSPACE-hard.
 \end{proof}
 
 % ======================================================================
@@ -934,7 +930,7 @@ PSPACE-completeness of Paintbucket on graphs.
 We showed that the game of Paintbucket on graphs is
 PSPACE-complete. The obvious open question is whether the original
 version of Paintbucket, played on a square grid, is also
-PSPACE-complete. Our current method doesn't shed any light on this
+PSPACE-complete. Our current method does not shed any light on this
 question, but it would be fun to figure it out in future work.
 
 % ======================================================================
