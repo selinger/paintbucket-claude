@@ -3,6 +3,7 @@ AE
 avoider's
 boardgame
 boardgamegeek
+BT
 com
 Dalhousie
 Gledel
@@ -13,6 +14,8 @@ Paintbucket
 PSPACE
 Selinger
 STACS
+Tennenhouse
 tJ
 uI
+vexillological
 vI
