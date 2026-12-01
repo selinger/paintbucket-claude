@@ -831,9 +831,9 @@ player.
 The PSPACE-completeness of Paintbucket is a consequence of the
 following proposition, which relates the winner of $\G{K}{(C,\Aa)}$ to
 that of $(C,\Aa)$. Note that the proposition is stated for all
-$K\geq|C|+2$, and not just for $K=|C|+2$. This is what makes the
-induction work: by Lemma~\ref{lem:simulation}, each move of intended
-play removes one cell from $C$, but leaves $K$ unchanged.
+$K\geq|C|+2$, and not just for $K=|C|+2$. This is required so that the
+induction goes through: at each induction step, $|C|$ decreases while
+$K$ stays fixed.
 
 \begin{proposition}\label{pro:main}
   Consider a position $(C,\Aa)$ of the avoider-enforcer game, and
