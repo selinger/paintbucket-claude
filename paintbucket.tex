@@ -335,8 +335,8 @@ problem for \emph{avoider-enforcer games}, which we now define.
   avoider sets, whereas the enforcer removes a cell from $C$ and
   removes all avoider sets containing it. The game ends when
   $C=\emptyset$. In this case, either $\Aa=\emptyset$, in which case
-  the avoider wins, or $\Aa=\s{\emptyset}$, in which case the enforcer
-  wins. 
+  the avoider wins, or $\Aa$ is non-empty and every avoider set is
+  empty, in which case the enforcer wins. 
 \end{remark}
 
 The decision problem for avoider-enforcer games is the following:
@@ -535,7 +535,7 @@ avoider-enforcer game, we have a pair of a black vertex $v_i$ and a
 white vertex $u_i$, connected to each other by an edge. We also have a
 cluster of $K$ black vertices $w_1,\ldots,w_K$. For each avoider set
 $A_j$, we have a cluster of $K$ white vertices
-$t_{j,1}\ldots,t_{j,K}$, which are connected to those $v_i$ such that
+$t_{j,1},\ldots,t_{j,K}$, which are connected to those $v_i$ such that
 $c_i\in A_j$. All of the vertices $w_k$ and $t_{j,k}$ form a complete
 bipartite graph. Finally, there is a \emph{universal} black vertex $r$
 which is connected to all white vertices, and a \emph{universal} white
@@ -718,7 +718,7 @@ player.
 \end{lemma}
 
 \begin{proof}
-  There are two cases. Case 1: White's move is at the universal vertex
+  There are two cases. Case 1: If White's move is at the universal vertex
   $r$, then all white vertices will be contracted into a single
   vertex, while at least $w_1,\ldots,w_K$ remain as black
   vertices. Then Black wins on the next move by playing the remaining
@@ -742,12 +742,12 @@ player.
 
 \begin{proof}
   By assumption, $\Aa$ is non-empty, so let $j$ be an index of some
-  avoider set $A_j\in\Aa$.  There are two cases. Case 1: Black's move
+  avoider set $A_j\in\Aa$.  There are two cases. Case 1: If Black's move
   is at the universal vertex $s$, then all black vertices will be
   contracted into a single vertex, while at least $K$ white vertices
   remain, namely $t_{j,1},\ldots,t_{j,K}$. Then White wins on the next
-  move by playing at the remaining black vertex.  This leaves the case
-  where Black's move is at a vertex of type $t$, say at
+  move by playing at the remaining black vertex. Case 2: Black's move
+  is at a vertex of type $t$, say at
   $t_{j,k}$. Since all of $w_1,\dots,w_K$ and $r$ are neighbors of
   $t_{j,k}$, they will all be contracted into a single vertex, which
   we may still call $r$. Because $t_{j,1},\ldots,t_{j,K}$ all had the
@@ -765,16 +765,16 @@ player.
   $\G{K}{(C,\Aa)}$, if Black moves at $u_i$, the resulting graph is
   isomorphic to $\G{K}{(C',\Aa')}$, where
   \[
-  C' = C \setminus \s{c}
+  C' = C \setminus \s{c_i}
   \quad\mbox{and}\quad
-  \Aa' = (A_j\setminus\s{c})_{j\in J}
+  \Aa' = (A_j\setminus\s{c_i})_{j\in J}
   \]
   Similarly, if White moves at $v_i$, the resulting graph is isomorphic
-  to $\G{K}{(C',\Aa')}$, where
+  to $\G{K}{(C'',\Aa'')}$, where
   \[
-  C'' = C \setminus \s{c}
+  C'' = C \setminus \s{c_i}
   \quad\mbox{and}\quad
-  \Aa'' = (A_j)_{j\in J,\,c\not\in A_j}.
+  \Aa'' = (A_j)_{j\in J,\,c_i\not\in A_j}.
   \]
   In other words, following Remark~\ref{rem:alternate}, these moves of
   Black and White exactly mirror the corresponding moves at $c_i$ in
@@ -790,7 +790,7 @@ player.
   so $r$ gains no new neighbors. The move is effectively equivalent to
   deleting the pair of vertices $u_i,v_i$ from the graph, along with
   all of their incident edges. This is exactly equivalent to removing
-  the cell $c$ from $C$ and all avoider sets.
+  the cell $c_i$ from $C$ and all avoider sets.
 
   Second, consider the White move at $v_i$. The vertex $v_i$ has
   several neighbors, namely $u_i$, $s$, and for each avoider set $A_j$
@@ -801,8 +801,8 @@ player.
   no new neighbors. Thus, White's move is equivalent to simply
   deleting $v_i$, $u_i$, and all the clusters $\s{t_{j,k}}$
   corresponding to avoider sets $A_j$ that contain $c_i$. This is
-  exactly equivalent to removing the cell $c$ from $C$ and removing all
-  avoider sets containing $c$ from $\Aa$.
+  exactly equivalent to removing the cell $c_i$ from $C$ and removing all
+  avoider sets containing $c_i$ from $\Aa$.
 \end{proof}
 
 % ----------------------------------------------------------------------
@@ -846,10 +846,10 @@ that of $(C,\Aa)$.
     \node (c''iseven) [left=of ca''] {$|C''|$ is even:};
     \node (blackloses) [red,xshift=-15mm,yshift=5mm,right=of gca'] {Black loses};
     \node (whiteloses) [red,xshift=-15mm,yshift=5mm,right=of gca''] {White loses};
-    \node (avoiderloses) [blue,yshift=-8mm,xshift=-1cm,below=of ca''] {\begin{tabular}{c}Avoider\\loses\end{tabular}};
-    \node (avoiderwins) [blue,yshift=-8mm,xshift=1cm,below=of ca''] {\begin{tabular}{c}Avoider\\wins\end{tabular}};
-    \node (blackloses2) [blue,yshift=-8mm,xshift=-1cm,below=of gca''] {\begin{tabular}{c}Black\\loses\end{tabular}};
-    \node (blackwins2) [blue,yshift=-8mm,xshift=1cm,below=of gca''] {\begin{tabular}{c}Black\\wins\end{tabular}};
+    \node (avoiderwins) [blue,yshift=-8mm,xshift=-1cm,below=of ca''] {\begin{tabular}{c}Avoider\\wins\end{tabular}};
+    \node (avoiderloses) [blue,yshift=-8mm,xshift=1cm,below=of ca''] {\begin{tabular}{c}Avoider\\loses\end{tabular}};
+    \node (blackwins2) [blue,yshift=-8mm,xshift=-1cm,below=of gca''] {\begin{tabular}{c}Black\\wins\end{tabular}};
+    \node (blackloses2) [blue,yshift=-8mm,xshift=1cm,below=of gca''] {\begin{tabular}{c}Black\\loses\end{tabular}};
     \node [below=of c''iseven,yshift=-8mm] {Base case:};
     \node (cadot) [yshift=1cm,below=of ca'',circle] {};
     \node (gcadot) [yshift=1cm,below=of gca'',circle] {};
@@ -864,10 +864,10 @@ that of $(C,\Aa)$.
     \path (ca'') -- node {$\sim$} (gca'');
     \path (ca'') -- node {$\vdots$} (cadot);
     \path (gca'') -- node {$\vdots$} (gcadot);
-    \draw[->,blue] (cadot) -- node [left] {$\Aa=\emptyset$} (avoiderloses);
-    \draw[->,blue] (cadot) -- node [right] {\begin{tabular}{@{}l}$\Aa\neq\emptyset$,\\~~$C=\emptyset$\end{tabular}} (avoiderwins);
-    \draw[->,blue] (gcadot) -- node [left] {$\Aa=\emptyset$} (blackloses2);
-    \draw[->,blue] (gcadot) -- node [right] {\begin{tabular}{@{}l}$\Aa\neq\emptyset$,\\~~$C=\emptyset$\end{tabular}}(blackwins2);
+    \draw[->,blue] (cadot) -- node [left] {$\Aa=\emptyset$} (avoiderwins);
+    \draw[->,blue] (cadot) -- node [right] {\begin{tabular}{@{}l}$\Aa\neq\emptyset$,\\~~$C=\emptyset$\end{tabular}} (avoiderloses);
+    \draw[->,blue] (gcadot) -- node [left] {$\Aa=\emptyset$} (blackwins2);
+    \draw[->,blue] (gcadot) -- node [right] {\begin{tabular}{@{}l}$\Aa\neq\emptyset$,\\~~$C=\emptyset$\end{tabular}}(blackloses2);
   \end{tikzpicture}
   \]  
   \caption{Schematic representation of the proof of Proposition~\ref{pro:main}}
@@ -892,7 +892,7 @@ that of $(C,\Aa)$.
   avoider set, which is necessarily empty, and of which the avoider
   has therefore claimed all members). So we must show that Black loses
   the game $\G{K}{(C,\Aa)}$, moving first. But since $C=\emptyset$,
-  there are no vertices of types $u$. Black loses by
+  there are no vertices of type $u$. Black loses by
   Lemma~\ref{lem:shenanigan-black}.
 
   Case 3. $|C|>0$ and $|\Aa|>0$. To prove (a), assume $|C|$ is
