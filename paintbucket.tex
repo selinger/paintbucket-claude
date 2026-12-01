@@ -31,7 +31,7 @@
 
 The game of Paintbucket was recently introduced by Amundsen and
 Erickson {\cite{AE2022}}. It is played on a rectangular grid of black
-and white pixels. The players alternately fill in one of their
+and white pixels. The players, Black and White, alternately fill in one of their
 opponent's connected components with their own color, until the entire
 board is just a single color. Here, two pixels are considered to be
 connected if they share a common edge. The player who makes the final
@@ -353,8 +353,8 @@ exactly 6 cells {\cite{GO2023}}.
   can simply add one additional cell $c$ to $C$ and to none of the
   avoider sets, and let the avoider move first; it is easy to see that
   it is in the avoider's interest to play their first move at $c$,
-  after which the game is equivalent to what we started with. We can
-  therefore assume without loss of generality that the avoider moves
+  after which the game is equivalent to what we started with. Hence,
+  we may assume that the avoider moves
   first. Now, consider the case where $|C|$ is odd. We modify the game
   by adding one more cell $c'$ and exactly one additional avoider set
   $\s{c'}$. Clearly, the avoider loses if they ever play at $c'$, and
@@ -645,7 +645,7 @@ vertex $s$ which is connected to all black vertices (including $r$).
     \path (\wcoord{2},0) node[below=\labelsep,anchor=base] {$w_K$};
     \path (\tcoord{0}{0}{0},0) node[xshift=\tshift,above=\tlabelsep,anchor=base] {$t_{1,1}$};
     \path (\tcoord{0}{1}{0},0) node[xshift=\tshift,above=\tlabelsep,anchor=base] {$\ldots$};
-    \path (\tcoord{0}{2}{0},0) node[xshift=\tshift,above=\tlabelsep,anchor=base] {$t_{1,k}$};
+    \path (\tcoord{0}{2}{0},0) node[xshift=\tshift,above=\tlabelsep,anchor=base] {$t_{1,K}$};
     \path (\tcoord{1}{0}{0},0) node[xshift=\tshift,above=\tlabelsep,anchor=base] {$t_{2,1}$};
     \path (\tcoord{1}{1}{0},0) node[xshift=\tshift,above=\tlabelsep,anchor=base] {$\ldots$};
     \path (\tcoord{1}{2}{0},0) node[xshift=\tshift,above=\tlabelsep,anchor=base] {$t_{2,K}$};

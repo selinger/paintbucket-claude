@@ -86,6 +86,8 @@ Thank you, fixed.
 >   naming the two players, so I recommend changing it to: "The players,
 >   Black and White, alternately fill in one of their opponent's..."
 
+Done.
+
 > * At the end of the Introduction, in the related work section, I think
 >   there are two small things that you *might* want to mention: the
 >   reduction for Flag Coloring also uses only two colors and that proof
@@ -97,11 +99,19 @@ Thank you, fixed.
 >   first."  I think you can shorten and strengthen that by saying: "We
 >   continue assuming that the avoider moves first."
 
+Thank you. We have changed this to "Hence, we may assume that the
+avoider moves first." (We kept the word "hence", because this sentence
+is the conclusion of the argument immediately preceding it.)
+
 > * In the second paragraph of section 4.2, there's a double-use of the
 >   variable w.  It is both a type of vertex and the subscript for the
 >   bipartite sides of the graph.  I think it would be better to use
 >   capital B and W for the sides of the graph instead so you're not
 >   reusing w.
+
+Thank you. We have kept the mnemonic subscripts b and w, but they are
+now typeset in a (slanted) sans-serif font, to make it visually clear
+that they are fixed labels and not variables or vertex names.
 
 > * In section 4.3, "Our eventual goal" sounds weak.  I recommend saying
 >   "Our goal is to show..." or "We eventually show that whoever wins
@@ -110,9 +120,13 @@ Thank you, fixed.
 > * In section 4.3, I love the use of "shenangian".  I hope that catches
 >   on!
 
+Thank you!
+
 > * In figure 3, the A groups use either lower case k or capital K.  I
 >   think you mean to use capital K for all of them, so the first one
 >   should be fixed to that.  Otherwise the figure is very helpful!
+
+Thank you, fixed.
 
 > * In the proofs of lemmas 4.2 and 4.3, I think you could shorten them
 >   up by referencing lemma 3.3 instead of spelling out a responding
@@ -125,6 +139,10 @@ Thank you, fixed.
 >   respectively, but the formulas don't use i at all.  I think it would
 >   be more clear if you specify that the c element is in fact c_i.  I
 >   believe each of those two lines would need to add two subscripts.
+
+Thank you, done. We also fixed the same issue in the proof of the
+lemma, and a typo in the second display, which should have referred
+to (C'',A'') instead of (C',A').
 
 > * In section 4.4, prior to the statement of Proposition 4.5, it might
 >   help the reader to explain that we're not done because there are
