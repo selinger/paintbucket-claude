@@ -371,10 +371,10 @@ The game of Paintbucket on graphs was defined in the introduction. We
 now give an equivalent description where every connected component of
 a color is contracted to a single vertex.
 
-The game is played on a connected bipartite graph $(V_b, V_w, E)$,
-where $V_b$ and $V_w$ are finite sets of vertices that we call
-\emph{black} and \emph{white} vertices, respectively, and $E\seq
-V_b\times V_w$ is a set of edges, each of which connects a black
+The game is played on a connected bipartite graph $(V_{\mathsf{b}}, V_{\mathsf{w}}, E)$,
+where $V_{\mathsf{b}}$ and $V_{\mathsf{w}}$ are finite sets of vertices that we call
+\emph{black} and \emph{white} vertices, respectively, and $E$
+is a set of edges, each of which connects a black
 vertex to a white one.
 
 A move by Black consists of choosing one white vertex $v$, coloring it
@@ -514,11 +514,11 @@ respectively. The graph $\G{K}{(C,\Aa)}$ will have vertices $v_i$,
 $u_i$, $w_k$, $t_{j,k}$, $r$, and $s$. We assume all of these vertices
 to be distinct. We refer to these vertices as being of \emph{type}
 $v$, $u$, $w$, $t$, $r$, and $s$, respectively. We define
-$\G{K}{(C,\Aa)}=(V_b,V_w,E)$, where
+$\G{K}{(C,\Aa)}=(V_{\mathsf{b}},V_{\mathsf{w}},E)$, where
 \[
 \begin{array}{lll}
-  V_b &=& \s{v_i} ~\cup~ \s{w_k} ~\cup~ \s{r}, \\
-  V_w &=& \s{u_i} ~\cup~ \s{t_{j,k}} ~\cup~ \s{s}, \\
+  V_{\mathsf{b}} &=& \s{v_i} ~\cup~ \s{w_k} ~\cup~ \s{r}, \\
+  V_{\mathsf{w}} &=& \s{u_i} ~\cup~ \s{t_{j,k}} ~\cup~ \s{s}, \\
   E &=& \s{(r,u_i)} \\
   && {}\cup \s{(v_i,u_i)} \\
   && {}\cup \s{(v_i,s)}\\
