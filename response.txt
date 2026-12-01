@@ -51,6 +51,11 @@ Thank you, fixed.
 > possible directions for future work rather than prerequisites for
 > publication.
 
+Thank you for these interesting suggestions. We have added them to
+the conclusion as directions for future work, along with the
+observation that hardness for planar bipartite graphs would be a
+necessary first step towards hardness on the square grid.
+
 > The article is definitely within the scope of International Journal of
 > Game Theory. My only reservation is the limited scope of the
 > contribution. Therefore, I cannot strongly recommend the paper for
@@ -208,6 +213,13 @@ including the ones suggested by Reviewer 3.
 > p1 31: connected if they share a common edge -> adjacent if they share
 > a common edge
 
+We have kept "connected" in this particular sentence. The previous
+sentence refers to "connected components", and the purpose of this
+sentence is to explain what "connected" means for pixels. Moreover,
+the first paragraph of the introduction is intended to explain the
+rules of the original game to a general audience, without
+graph-theoretic terminology.
+
 > p4: Why is K a parameter in the reduction, when it is not part of the
 > original avoider-enforcer instance? I believe you can simply set
 > K=|C|+2.
@@ -223,6 +235,11 @@ explain this.
 > p4 43,44: Again, use `adjacent` instead of `connected` where
 > appropriate. This is the convention for graphs, and you use connected
 > elsewhere in the conventional sense.
+
+Thank you. We have changed "connected" to "adjacent" in the three
+places in this paragraph where it refers to a single edge. We have
+kept the phrase "connected to each other by an edge", which we feel
+is clear, since this is where we describe how the graph is built.
 
 > Refs: The authors should also mention and cite "The Complexity of
 > Flood-Filling Games" (Clifford et al.) and "The Complexity of

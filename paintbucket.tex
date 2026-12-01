@@ -555,11 +555,11 @@ avoider-enforcer game, we have a pair of a black vertex $v_i$ and a
 white vertex $u_i$, connected to each other by an edge. We also have a
 cluster of $K$ black vertices $w_1,\ldots,w_K$. For each avoider set
 $A_j$, we have a cluster of $K$ white vertices
-$t_{j,1},\ldots,t_{j,K}$, which are connected to those $v_i$ such that
+$t_{j,1},\ldots,t_{j,K}$, which are adjacent to those $v_i$ such that
 $c_i\in A_j$. All of the vertices $w_k$ and $t_{j,k}$ form a complete
 bipartite graph. Finally, there is a \emph{universal} black vertex $r$
-which is connected to all white vertices, and a \emph{universal} white
-vertex $s$ which is connected to all black vertices (including $r$).
+which is adjacent to all white vertices, and a \emph{universal} white
+vertex $s$ which is adjacent to all black vertices (including $r$).
 
 % ......................................................................
 \begin{figure}
@@ -963,6 +963,24 @@ PSPACE-complete. The obvious open question is whether the original
 version of Paintbucket, played on a square grid, is also
 PSPACE-complete. Our current method does not shed any light on this
 question, but it would be fun to figure it out in future work.
+
+There are also several intermediate questions, some of which were
+suggested to us by one of the referees. The graphs produced by our
+reduction have diameter at most 3, but their degrees are unbounded;
+for example, the universal vertices $r$ and $s$ are adjacent to all
+vertices of the opposite color. Is Paintbucket still PSPACE-complete
+on graphs of bounded degree, or perhaps even on subcubic bipartite
+graphs? Is it PSPACE-complete on planar bipartite graphs? Note that
+every position of the original Paintbucket game corresponds to a
+planar bipartite graph, so PSPACE-hardness for planar bipartite graphs
+would be a necessary first step towards PSPACE-hardness on the square
+grid.
+
+% ======================================================================
+\section*{Acknowledgments}
+
+We thank the anonymous referees for their careful reading of the
+paper and for many helpful suggestions.
 
 % ======================================================================
 \bibliographystyle{abbrv}
