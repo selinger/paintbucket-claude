@@ -82,7 +82,10 @@ Thank you, fixed.
 >   is not related to Paint Can.
 >   (https://www.sciencedirect.com/science/article/pii/S030439752200737X)
 
-??? (combinatorial game: to do)
+Thank you. We have added a paragraph to the related work section
+that puts Paintbucket in the context of other combinatorial games
+whose generalizations are PSPACE-complete (see also our response to
+the last comment below).
 
 Thank you. We have added a sentence to the related work section,
 stating that Paintbucket is unrelated to Paint Can, with a citation.
@@ -98,6 +101,8 @@ Done.
 >   reduction for Flag Coloring also uses only two colors and that proof
 >   is similar to yours in that it generalizes from a grid to a general
 >   (non-planar) graph.
+
+Thank you. We have added this to the related work section.
 
 > * In the middle of remark 2.3, there's an awkward sentence: "We can
 >   therefore assume without loss of generality that the avoider moves
@@ -162,6 +167,12 @@ to (C'',A'') instead of (C',A').
 >   help the reader to explain that we're not done because there are
 >   still some details to iron out such as the choice of K.
 
+Thank you. We have added a remark before Proposition 4.5, explaining
+why the proposition is stated for all K >= |C|+2 rather than just for
+K = |C|+2: this is needed for the induction, since moves of intended
+play decrease |C| but leave K unchanged. (See also our response to
+Reviewer 3, who asked a related question.)
+
 > * Is there anyway to add more references?  You could cite Schaefer's
 >   1978 paper about the PSPACE completeness of many games.  I'm not
 >   particularly familiar with the area, but I expect there are more
@@ -171,6 +182,12 @@ to (C'',A'') instead of (C',A').
 >   could be helpful to defend the notion of generalizing games to show
 >   hardness results.  In my opinion the short list of sources (and one
 >   just the website describing the initial game) seems odd.
+
+Thank you. We have extended the related work section and added the
+suggested references by Schaefer and by Demaine (as well as the
+extended survey by Demaine and Hearn), references on avoider-enforcer
+games by Hefetz et al., and references on flood-filling games,
+including the ones suggested by Reviewer 3.
 
 > ----------------------------------------------------------------------
 
@@ -195,6 +212,14 @@ to (C'',A'') instead of (C',A').
 > original avoider-enforcer instance? I believe you can simply set
 > K=|C|+2.
 
+We indeed set K=|C|+2 in the proof of the main theorem. However, the
+proof of Proposition 4.5 is by induction on |C|, and each move of
+intended play decreases |C| while leaving the graph's parameter K
+unchanged. Therefore, the proposition must be stated for all
+K >= |C|+2, and for this reason, K must be a parameter of the
+construction. We have added a remark before Proposition 4.5 to
+explain this.
+
 > p4 43,44: Again, use `adjacent` instead of `connected` where
 > appropriate. This is the convention for graphs, and you use connected
 > elsewhere in the conventional sense.
@@ -203,5 +228,8 @@ to (C'',A'') instead of (C',A').
 > Flood-Filling Games" (Clifford et al.) and "The Complexity of
 > Flood-Filling Games on Graphs" (Meeks & Scott) in the introduction as
 > previous work on single-player flood-filling games.
+
+Thank you. We have added both references, as well as a survey of
+flood-filling games, to the related work section.
 
 

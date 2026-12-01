@@ -289,12 +289,30 @@ a given position of Paintbucket on graphs is PSPACE-complete.
 
 % ----------------------------------------------------------------------
 \paragraph{Related work.}
+Paintbucket is one of several games based on \emph{flood filling},
+i.e., on changing the color of a connected monochromatic region. The
+single-player puzzle Flood-It and its variants have been studied
+extensively; for example, finding an optimal solution is NP-hard on
+square boards with three or more colors {\cite{CJMS2012}}, and many
+related problems on general graphs were studied in {\cite{MS2012}};
+see {\cite{FRSS2018}} for a survey.
 Burke and Tennenhouse studied the game Flag Coloring \cite{BT2024},
 which in the case of two colors can be thought of as an impartial
 version of Paintbucket. They showed that Flag Coloring on graphs is
-PSPACE-complete.
+PSPACE-complete, even when only two colors are used. As in our case,
+the hardness result is for general (non-planar) graphs, and the planar
+case remains open.
 Despite the similar name, Paintbucket is unrelated to the game Paint
 Can {\cite{SSNN2023}}.
+
+More generally, many combinatorial games are known to be
+PSPACE-complete when generalized to arbitrary graphs or boards; the
+classical reference is Schaefer {\cite{Schaefer1978}}, and see
+{\cite{Demaine2001,DH2009}} for surveys of algorithmic combinatorial
+game theory. Our reduction is from avoider-enforcer games, a
+well-studied class of positional games {\cite{HKSS2014,HKS2007}},
+whose PSPACE-completeness was shown by Gledel and Oijid
+{\cite{GO2023}}.
 
 % ======================================================================
 \section{Avoider-enforcer games}
@@ -812,7 +830,10 @@ player.
 
 The PSPACE-completeness of Paintbucket is a consequence of the
 following proposition, which relates the winner of $\G{K}{(C,\Aa)}$ to
-that of $(C,\Aa)$.
+that of $(C,\Aa)$. Note that the proposition is stated for all
+$K\geq|C|+2$, and not just for $K=|C|+2$. This is what makes the
+induction work: by Lemma~\ref{lem:simulation}, each move of intended
+play removes one cell from $C$, but leaves $K$ unchanged.
 
 \begin{proposition}\label{pro:main}
   Consider a position $(C,\Aa)$ of the avoider-enforcer game, and
