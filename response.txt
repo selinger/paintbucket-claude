@@ -27,9 +27,13 @@
 
 > • In the reduction, the edges should be {(tj,k,wl)} and not {(tj,k,wk)}.
 
-???
+Thank you, this was indeed a typo. The edge set now reads
+{(t_{j,k}, w_{k'})}, so that every t_{j,k} is connected to every
+w_{k'}, as stated in the text.
 
 > • Check Figure 4. The base case outcomes appear to be interchanged.
+
+Thank you, fixed.
 
 > Final assessment and recommendation
 
