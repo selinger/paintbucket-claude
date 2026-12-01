@@ -1,0 +1,171 @@
+> Reviewers' comments:
+
+> AE: All three reports are recommending the same. Please go ahead and
+> make any final corrections.
+
+> ----------------------------------------------------------------------
+> Reviewer 1:
+
+> Referee report
+
+> Paintbucket on graphs is PSPACE-complete
+
+> Summary of results
+
+> The game discussed in this paper is a paintbucket game on connected
+> bipartite graphs. The game is played between black and white as
+> follows. White chooses a black vertex to change to white. This new
+> white vertex along with all its white neighbors is contracted into a
+> single vertex. The move by black is dual. The game ends when there is
+> a single vertex with the color of the vertex determining the
+> winner. It is shown that being able to decide who has a winning
+> strategy for arbitrary bipartite graphs is equivalent to deciding who
+> has a winning strategy for avoider-enforcer games, which is known to
+> be PSPACE-complete.
+
+> Minor comments
+
+> • In the reduction, the edges should be {(tj,k,wl)} and not {(tj,k,wk)}.
+
+???
+
+> • Check Figure 4. The base case outcomes appear to be interchanged.
+
+> Final assessment and recommendation
+
+> The article shows that paintbucket is PSPACE-complete on connected
+> bipartite graphs, but, as remarked by the authors, the complexity of
+> the grid game remains open. One way to improve the paper slightly
+> would be to identify some graph classes in which these reduction
+> families lie.  For example, the reduction family has graphs of
+> diameter at most 3. A significant improvement could be to narrow this
+> down even further. I would like to conjecture that paintbucket is
+> PSPACE-complete on graphs of bounded degree D for some absolute
+> constant D. If I had to conjecture further, I would expect it to be
+> PSPACE-complete even on sub-cubic bipartite graphs. I would love to
+> see a hardness result for planar bipartite graphs. I regard these as
+> possible directions for future work rather than prerequisites for
+> publication.
+
+> The article is definitely within the scope of International Journal of
+> Game Theory. My only reservation is the limited scope of the
+> contribution. Therefore, I cannot strongly recommend the paper for
+> publication. However, I would weakly accept the paper for publication
+> in the International Journal of Game Theory, subject to the revisions
+> suggested.
+
+> ----------------------------------------------------------------------
+> Reviewer #2:
+
+> This is a review of the manuscript titled "Paintbucket on graphs is
+> PSPACE-complete".  This paper is a gem.  It is well-written, easy to
+> follow, relatively concise, and succeeds in showing that the obvious
+> generalization of Paintbucket is PSPACE-complete.  I recommend it be
+> accepted into the journal after some small edits.
+
+> I continue with the review by listing my comments as they appear in
+> the paper.  The majority of these comments are notational fixes or
+> suggestions.  I expect that if the authors disagree with any of the
+> opinions, they have good reason to.
+
+> * In the Introduction, I wish there were two things mentioned that are
+>   not mentioned here.  First, there is no use of the term
+>   Combinatorial game.  I understand that that would add to the paper's
+>   length to mention and define it, but it seems very odd to be left
+>   out.  Second, the name Paintbucket is a good one, but as happens in
+>   Combinatorial Games, there is a very unrelated game with a similar
+>   name: Paint Can.  I think it would be worth stating that this game
+>   is not related to Paint Can.
+>   (https://www.sciencedirect.com/science/article/pii/S030439752200737X)
+
+> * In the third sentence of the introduction, I think it would be worth
+>   naming the two players, so I recommend changing it to: "The players,
+>   Black and White, alternately fill in one of their opponent's..."
+
+> * At the end of the Introduction, in the related work section, I think
+>   there are two small things that you *might* want to mention: the
+>   reduction for Flag Coloring also uses only two colors and that proof
+>   is similar to yours in that it generalizes from a grid to a general
+>   (non-planar) graph.
+
+> * In the middle of remark 2.3, there's an awkward sentence: "We can
+>   therefore assume without loss of generality that the avoider moves
+>   first."  I think you can shorten and strengthen that by saying: "We
+>   continue assuming that the avoider moves first."
+
+> * In the second paragraph of section 4.2, there's a double-use of the
+>   variable w.  It is both a type of vertex and the subscript for the
+>   bipartite sides of the graph.  I think it would be better to use
+>   capital B and W for the sides of the graph instead so you're not
+>   reusing w.
+
+> * In section 4.3, "Our eventual goal" sounds weak.  I recommend saying
+>   "Our goal is to show..." or "We eventually show that whoever wins
+>   the game...".
+
+> * In section 4.3, I love the use of "shenangian".  I hope that catches
+>   on!
+
+> * In figure 3, the A groups use either lower case k or capital K.  I
+>   think you mean to use capital K for all of them, so the first one
+>   should be fixed to that.  Otherwise the figure is very helpful!
+
+> * In the proofs of lemmas 4.2 and 4.3, I think you could shorten them
+>   up by referencing lemma 3.3 instead of spelling out a responding
+>   move.  In 4.2, for example, I think you can remove "Then Black wins
+>   on the next move by playing the remaining white vertex." and replace
+>   it with "Then Black wins by lemma 3.3."  Similarly with lemma 4.3.
+
+> * In lemma 4.4, for the two centered definitions of the new position,
+>   you explain that they're equivalent to moves at u_i and v_i
+>   respectively, but the formulas don't use i at all.  I think it would
+>   be more clear if you specify that the c element is in fact c_i.  I
+>   believe each of those two lines would need to add two subscripts.
+
+> * In section 4.4, prior to the statement of Proposition 4.5, it might
+>   help the reader to explain that we're not done because there are
+>   still some details to iron out such as the choice of K.
+
+> * Is there anyway to add more references?  You could cite Schaefer's
+>   1978 paper about the PSPACE completeness of many games.  I'm not
+>   particularly familiar with the area, but I expect there are more
+>   Avoider/Enforcer results that could be referenced.  The term
+>   "Algorithmic CGT" was coined here:
+>   https://link.springer.com/chapter/10.1007/3-540-44683-4_3.  That
+>   could be helpful to defend the notion of generalizing games to show
+>   hardness results.  In my opinion the short list of sources (and one
+>   just the website describing the initial game) seems odd.
+
+> ----------------------------------------------------------------------
+
+> Reviewer #3:
+
+> In "Paintbucket on graphs is PSPACE-complete" the authors introduce a
+> two player combinatorial game inspired by flood-filling, generalize it
+> to graphs, and prove that it is PSPACE-complete. The paper is short
+> but sound, with a clever reduction. While the game is not particularly
+> novel, and the generalization to graphs loses the interesting
+> planarity and bipartiteness, the cleverness of the reduction is
+> interesting enough to recommend its publication with some minor
+> changes. I hope the authors are able to continue this project to solve
+> the open question in the conclusion.
+
+> Minor changes
+
+> p1 31: connected if they share a common edge -> adjacent if they share
+> a common edge
+
+> p4: Why is K a parameter in the reduction, when it is not part of the
+> original avoider-enforcer instance? I believe you can simply set
+> K=|C|+2.
+
+> p4 43,44: Again, use `adjacent` instead of `connected` where
+> appropriate. This is the convention for graphs, and you use connected
+> elsewhere in the conventional sense.
+
+> Refs: The authors should also mention and cite "The Complexity of
+> Flood-Filling Games" (Clifford et al.) and "The Complexity of
+> Flood-Filling Games on Graphs" (Meeks & Scott) in the introduction as
+> previous work on single-player flood-filling games.
+
+
