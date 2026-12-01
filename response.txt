@@ -144,6 +144,10 @@ Thank you, fixed.
 >   on the next move by playing the remaining white vertex." and replace
 >   it with "Then Black wins by lemma 3.3."  Similarly with lemma 4.3.
 
+Thank you. We have added the references to Lemma 3.3 in both proofs,
+but we also kept the explicit description of the winning move, since
+we feel that this is more direct for the reader.
+
 > * In lemma 4.4, for the two centered definitions of the new position,
 >   you explain that they're equivalent to moves at u_i and v_i
 >   respectively, but the formulas don't use i at all.  I think it would
