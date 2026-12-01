@@ -82,6 +82,11 @@ Thank you, fixed.
 >   is not related to Paint Can.
 >   (https://www.sciencedirect.com/science/article/pii/S030439752200737X)
 
+??? (combinatorial game: to do)
+
+Thank you. We have added a sentence to the related work section,
+stating that Paintbucket is unrelated to Paint Can, with a citation.
+
 > * In the third sentence of the introduction, I think it would be worth
 >   naming the two players, so I recommend changing it to: "The players,
 >   Black and White, alternately fill in one of their opponent's..."
@@ -116,6 +121,11 @@ that they are fixed labels and not variables or vertex names.
 > * In section 4.3, "Our eventual goal" sounds weak.  I recommend saying
 >   "Our goal is to show..." or "We eventually show that whoever wins
 >   the game...".
+
+Thank you. The word "eventual" was meant to indicate that this result
+is not proved in the current subsection, but later. We have rephrased
+this to "We will show in Proposition 4.5 that whoever wins...", which
+is more direct and also makes the forward reference explicit.
 
 > * In section 4.3, I love the use of "shenangian".  I hope that catches
 >   on!
