@@ -213,12 +213,12 @@ including the ones suggested by Reviewer 3.
 > p1 31: connected if they share a common edge -> adjacent if they share
 > a common edge
 
-We have kept "connected" in this particular sentence. The previous
-sentence refers to "connected components", and the purpose of this
-sentence is to explain what "connected" means for pixels. Moreover,
-the first paragraph of the introduction is intended to explain the
-rules of the original game to a general audience, without
-graph-theoretic terminology.
+We kept "connected" in this particular sentence. The first paragraph
+of the introduction is intended to summarize the rules of the game
+without technical jargon. Since the previous sentence refers to
+"connected components", we feel it is necessary to explain what
+"connected" means. Indeed, "adjacent" is the more technically correct
+term, and we have fixed this elsewhere in the paper.
 
 > p4: Why is K a parameter in the reduction, when it is not part of the
 > original avoider-enforcer instance? I believe you can simply set
