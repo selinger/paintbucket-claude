@@ -286,10 +286,9 @@ rectangular grid of pixels.
 
 In this paper, we prove that the problem of determining the winner in
 a given position of Paintbucket on graphs is PSPACE-complete. The
-results of Sections~\ref{sec:ae-games}--\ref{sec:main} of this paper,
-as well as the PSPACE-completeness of avoider-enforcer games due to
-Gledel and Oijid {\cite{GO2023}}, have been formalized in the Lean
-proof assistant {\cite{SS2026}}.
+results of this paper, as well as the PSPACE-completeness of
+avoider-enforcer games due to Gledel and Oijid {\cite{GO2023}}, have
+been formalized in the Lean proof assistant {\cite{SS2026}}.
 
 % ----------------------------------------------------------------------
 \paragraph{Related work.}
@@ -971,29 +970,25 @@ PSPACE-complete. Our current method does not shed any light on this
 question, but it would be fun to figure it out in future work.
 
 A natural intermediate question is whether Paintbucket is
-PSPACE-complete on planar bipartite graphs. Since every position of
-the original Paintbucket game on square grids corresponds to a planar
-bipartite graph, this would be a necessary first step towards its
-PSPACE-hardness.
+PSPACE-complete on planar bipartite graphs.
 
 One of the referees asked whether Paintbucket remains PSPACE-complete
-on graphs of bounded degree. In the formulation of the introduction,
-where vertices are recolored but the graph itself does not change, it
-is: every vertex of a position can be replaced by a monochromatic tree
-in which every vertex has degree at most 3. This does not change the
-game, and increases the size of the graph only polynomially.
-Therefore, Paintbucket on graphs remains PSPACE-complete on graphs of
-maximum degree 3. In the formulation of Section~\ref{sec:bipartite}, on the other hand,
+on graphs of bounded degree. In the formulation of the game where
+vertices are recolored rather than contracted, it is: every vertex of
+a position can be replaced by a monochromatic tree in which every
+vertex has degree at most 3. This does not change the game, and
+increases the size of the graph only polynomially.  Therefore,
+Paintbucket on graphs remains PSPACE-complete on graphs of maximum
+degree 3. On the other hand, in the formulation with bipartite graphs,
 degrees can increase during play, so bounded degree is not a natural
 restriction there.
 
-In the opposite direction, there are classes of graphs on which
-Paintbucket is easy. For example, the game of Paintbucket on bipartite
-graphs is easily decided when the graph is a tree: whoever has more
-vertices wins, and if both players have the same number of vertices,
-the first player wins. An optimal strategy is to play at one of the
-opponent's leaves if there is one, and anywhere else otherwise. We
-leave the proof to the reader.
+There are also some classes of graphs on which Paintbucket is
+easy. For example, Paintbucket on bipartite graphs is easily decided
+when the graph is a tree: whoever has more vertices wins, and if both
+players have the same number of vertices, the first player wins. An
+optimal strategy is to play at one of the opponent's leaves if there
+is one, and anywhere else otherwise.
 
 % ======================================================================
 \section*{Acknowledgments}
