@@ -51,10 +51,19 @@ Thank you, fixed.
 > possible directions for future work rather than prerequisites for
 > publication.
 
-Thank you for these interesting suggestions. We have added them to
-the conclusion as directions for future work, along with the
-observation that hardness for planar bipartite graphs would be a
-necessary first step towards hardness on the square grid.
+Thank you for these interesting suggestions. We have added a
+discussion of them to the conclusion. The question about planar
+bipartite graphs is included as a direction for future work, along
+with the observation that hardness for planar bipartite graphs would
+be a necessary first step towards hardness on the square grid. The
+question about bounded degree turns out to have a simple answer: in
+the formulation of Paintbucket on graphs, every vertex can be replaced
+by a monochromatic tree of degree at most 3 without changing the game,
+so Paintbucket remains PSPACE-complete on graphs of maximum degree 3.
+(In the formulation on bipartite graphs, on the other hand, degrees
+can increase during play, so bounded degree is not a natural
+restriction there.) We have also added a remark that, in the opposite
+direction, Paintbucket is easily decidable on trees.
 
 > The article is definitely within the scope of International Journal of
 > Game Theory. My only reservation is the limited scope of the

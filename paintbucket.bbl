@@ -60,6 +60,13 @@ K.~Meeks and A.~Scott.
 \newblock The complexity of flood-filling games on graphs.
 \newblock {\em Discrete Applied Mathematics}, 160(7--8):959--969, 2012.
 
+\bibitem{SS2026}
+E.~J. Saunders and P.~Selinger.
+\newblock A {Lean} formalization of the {PSPACE}-completeness of {Paintbucket}
+  and avoider-enforcer games.
+\newblock \url{https://www.mathstat.dal.ca/~selinger/papers/\#paintbucket},
+  2026.
+
 \bibitem{Schaefer1978}
 T.~J. Schaefer.
 \newblock On the complexity of some two-person perfect-information games.

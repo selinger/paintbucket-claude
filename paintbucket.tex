@@ -285,7 +285,11 @@ rectangular grid of pixels.
 % ......................................................................
 
 In this paper, we prove that the problem of determining the winner in
-a given position of Paintbucket on graphs is PSPACE-complete.
+a given position of Paintbucket on graphs is PSPACE-complete. The
+results of Sections~\ref{sec:ae-games}--\ref{sec:main} of this paper,
+as well as the PSPACE-completeness of avoider-enforcer games due to
+Gledel and Oijid {\cite{GO2023}}, have been formalized in the Lean
+proof assistant {\cite{SS2026}}.
 
 % ----------------------------------------------------------------------
 \paragraph{Related work.}
@@ -363,7 +367,7 @@ The decision problem for avoider-enforcer games is the following:
 given a position $(C,\Aa)$ and a player to move, decide whether the
 avoider has a winning strategy. This problem is known to be
 PSPACE-complete, even in the case where each avoider set consists of
-exactly 6 cells {\cite{GO2023}}.
+at most 6 cells {\cite{GO2023}}.
 
 \begin{remark}\label{rem:even}
   The decision problem for avoider-enforcer games remains
@@ -386,6 +390,7 @@ exactly 6 cells {\cite{GO2023}}.
 
 % ======================================================================
 \section{Paintbucket on bipartite graphs}
+\label{sec:bipartite}
 
 The game of Paintbucket on graphs was defined in the introduction. We
 now give an equivalent description where every connected component of
@@ -500,6 +505,7 @@ be useful to us later.
 
 % ======================================================================
 \section{Paintbucket is PSPACE-complete}
+\label{sec:main}
 
 % ----------------------------------------------------------------------
 \subsection{Statement of the main result}
@@ -964,16 +970,30 @@ version of Paintbucket, played on a square grid, is also
 PSPACE-complete. Our current method does not shed any light on this
 question, but it would be fun to figure it out in future work.
 
-There are also several intermediate questions, some of which were
-suggested to us by one of the referees. The graphs produced by our
-reduction have diameter at most 3, but their degrees are unbounded;
-for example, the universal vertices $r$ and $s$ are adjacent to all
-vertices of the opposite color. Is Paintbucket still PSPACE-complete
-on graphs of bounded degree, or perhaps even on bipartite graphs of
-degree at most $3$? Is it PSPACE-complete on planar bipartite graphs?
-Since every position of the original Paintbucket game corresponds to a
-planar bipartite graph, this would be a necessary first step towards
-PSPACE-hardness on the square grid.
+A natural intermediate question is whether Paintbucket is
+PSPACE-complete on planar bipartite graphs. Since every position of
+the original Paintbucket game on square grids corresponds to a planar
+bipartite graph, this would be a necessary first step towards its
+PSPACE-hardness.
+
+One of the referees asked whether Paintbucket remains PSPACE-complete
+on graphs of bounded degree. In the formulation of the introduction,
+where vertices are recolored but the graph itself does not change, it
+is: every vertex of a position can be replaced by a monochromatic tree
+in which every vertex has degree at most 3. This does not change the
+game, and increases the size of the graph only polynomially.
+Therefore, Paintbucket on graphs remains PSPACE-complete on graphs of
+maximum degree 3. In the formulation of Section~\ref{sec:bipartite}, on the other hand,
+degrees can increase during play, so bounded degree is not a natural
+restriction there.
+
+In the opposite direction, there are classes of graphs on which
+Paintbucket is easy. For example, the game of Paintbucket on bipartite
+graphs is easily decided when the graph is a tree: whoever has more
+vertices wins, and if both players have the same number of vertices,
+the first player wins. An optimal strategy is to play at one of the
+opponent's leaves if there is one, and anywhere else otherwise. We
+leave the proof to the reader.
 
 % ======================================================================
 \section*{Acknowledgments}
