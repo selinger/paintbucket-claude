@@ -63,7 +63,7 @@ K.~Meeks and A.~Scott.
 \bibitem{SS2026}
 E.~J. Saunders and P.~Selinger.
 \newblock A {Lean} formalization of the {PSPACE}-completeness of {Paintbucket}
-  and avoider-enforcer games.
+  on graphs and avoider-enforcer games.
 \newblock \url{https://www.mathstat.dal.ca/~selinger/papers/\#paintbucket},
   2026.
 
